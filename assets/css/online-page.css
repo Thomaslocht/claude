@@ -177,6 +177,23 @@
 }
 .ho-lead { max-width: 50ch; margin-top: clamp(24px, 2.8vw, 36px); font-size: clamp(16px, 1.35vw, 18.5px); line-height: 1.55; letter-spacing: -.02em; color: var(--ho-fg-2); }
 .ho-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+
+/* ---------- Lancement (14/12) et prix de lancement du pack ----------
+   L'état (avant / promo / apres) est fixé avant l'affichage par le script du <head> (HO_OFFRE) ;
+   un élément data-ho-when ne s'affiche que dans les états qu'il nomme. Sans script : comme après l'offre. */
+:root[data-ho-phase="avant"] [data-ho-when]:not([data-ho-when~="avant"]),
+:root[data-ho-phase="promo"] [data-ho-when]:not([data-ho-when~="promo"]),
+:root[data-ho-phase="apres"] [data-ho-when]:not([data-ho-when~="apres"]),
+:root:not([data-ho-phase]) [data-ho-when]:not([data-ho-when~="apres"]) { display: none; }
+.ho-launch { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; max-width: 50ch; margin-top: 22px; font-size: 15px; font-weight: 500; line-height: 1.45; color: var(--ho-fg); }
+.ho-launch b { padding: 7px 11px 6px; border-radius: 3px; background: var(--hy); font-family: var(--cond); font-size: 16px; font-weight: 400; letter-spacing: .08em; line-height: 1; text-transform: uppercase; white-space: nowrap; color: #000; }
+.ho-launch-note { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 12px 6px 10px; border-radius: 9999px; background: var(--hy); font-size: 12.5px; font-weight: 700; letter-spacing: .01em; color: #000; }
+.ho-launch-note::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #000; }
+/* Bouton « Disponible le 14/12 » : un repère, pas un lien */
+.ho-soon { cursor: default; background: transparent; color: var(--ho-fg-2); box-shadow: inset 0 0 0 1px var(--ho-line); }
+.ho-soon::before { content: none; }
+.ho-soon:hover .i { transform: none; }
+.ho-offer--key .ho-soon { color: var(--ho-fg); box-shadow: inset 0 0 0 1.5px var(--ho-ytext); }
 .ho-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 40px; border-top: 1px solid var(--ho-line); }
 .ho-facts > div { padding: 16px 16px 0 0; }
 .ho-facts > div + div { padding-left: 16px; border-left: 1px solid var(--ho-line); }

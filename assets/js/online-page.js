@@ -39,6 +39,23 @@
   setTheme(root.dataset.theme === 'day', false);
   if (themeBtn) themeBtn.addEventListener('click', () => setTheme(root.dataset.theme !== 'day', true));
 
+  /* ---------- Après l'offre de lancement : nouveau prix du pack (HO_OFFRE.prixApres, script du <head>) ----------
+     Avant les animations : le décompte du prix part de cette valeur. */
+  const prixApres = Math.round(Number((window.HO_OFFRE || {}).prixApres) || 0);
+  if (root.dataset.hoPhase === 'apres' && prixApres > 0) {
+    $$('[data-ho-pack-prix]').forEach(el => {
+      el.textContent = String(prixApres);
+      if ('hoCount' in el.dataset) el.dataset.hoCount = String(prixApres);
+    });
+    $$('[data-ho-pack-eco]').forEach(el => {
+      const eco = Number(el.dataset.hoPackEco) - prixApres;
+      if (eco > 0) { el.textContent = String(eco); return; }
+      // Plus d'économie sur le total au détail : ni « Vous économisez », ni prix barré, ni total au détail
+      el.parentElement.style.display = 'none';
+      $$('[data-ho-pack-ref]').forEach(ref => { ref.style.display = 'none'; });
+    });
+  }
+
   /* ---------- Calculateur ----------
      Mêmes calculs que l'espace en ligne (includes/online/engine.php) :
      VC = (D2 − D1) / (T2 − T1), seuil 1 = 82 % de la VC, seuil 2 = VC,

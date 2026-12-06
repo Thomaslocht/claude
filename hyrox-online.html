@@ -24,11 +24,23 @@
   <link rel="preload" href="assets/img/hyrox-logo-word.webp" as="image">
   <link rel="preload" href="assets/img/hyrox-logo-stripes.webp" as="image">
   <link rel="stylesheet" href="assets/css/style.css?v=20261111">
-  <link rel="stylesheet" href="assets/css/online-page.css?v=20261115">
+  <link rel="stylesheet" href="assets/css/online-page.css?v=20261206">
   <script>
     document.documentElement.classList.add('js', 'hero-ready');
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ho-pending');
     try { if (localStorage.getItem('z26-theme') === 'day') document.documentElement.dataset.theme = 'day'; } catch (e) {}
+    /* Lancement de HYROX Online et prix de lancement du pack, à la date du visiteur :
+       avant le lancement, boutons « Disponible le 14/12 » ; jusqu'à finPromo inclus, mentions « prix de lancement » ;
+       ensuite, prixApres remplace le prix du pack (0 = prix inchangé). Les dates écrites dans la page sont à changer aussi.
+       Aperçu d'un état : hyrox-online.html?apercu=avant (ou promo, apres). */
+    window.HO_OFFRE = { lancement: '2026-12-14', finPromo: '2026-12-31', prixApres: 288 };
+    (function (o) {
+      var day = function (s, plus) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2] + (plus || 0)); };
+      var now = new Date(), phase = '';
+      try { phase = new URLSearchParams(location.search).get('apercu') || ''; } catch (e) {}
+      if (!/^(avant|promo|apres)$/.test(phase)) phase = now < day(o.lancement) ? 'avant' : now < day(o.finPromo, 1) ? 'promo' : 'apres';
+      document.documentElement.dataset.hoPhase = phase;
+    })(window.HO_OFFRE);
   </script>
 </head>
 <body class="ho">
@@ -37,6 +49,7 @@
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
   <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.5 8.5H17V5h-2.5A4.5 4.5 0 0 0 10 9.5V12H7.5v3.5H10V21h3.5v-5.5h3l.5-3.5h-3.5V9.5a1 1 0 0 1 1-1z"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></symbol>
 </svg>
@@ -107,6 +120,12 @@
           <span class="sr-only">HYROX Online</span>
         </h1>
         <p class="ho-lead" data-ho-in>Une préparation optimale pour votre prochaine compétition&nbsp;: une phase de test encadrée au club (2h), 8 semaines de programmation personnalisée accessible, une simulation de course au club à J-15 (2h) et un plan de course.</p>
+        <p class="ho-launch" data-ho-when="avant promo" data-ho-in>
+          <b data-ho-when="avant">Lancement le 14/12</b>
+          <b data-ho-when="promo">Prix de lancement</b>
+          <span data-ho-when="avant">Prix de lancement du pack&nbsp;: 189&nbsp;€, du 14 au 31&nbsp;décembre.</span>
+          <span data-ho-when="promo">Le pack à 189&nbsp;€, jusqu’au 31&nbsp;décembre.</span>
+        </p>
         <div class="ho-cta" data-ho-in>
           <a class="btn btn--primary btn--lg" href="#offres"><span data-roll>Choisir mon offre</span><svg class="i"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--ghost btn--lg" href="online/"><span data-roll>Accéder à mon programme</span></a>
@@ -163,15 +182,16 @@
       <header class="ho-head">
         <p class="ho-k" data-ho-reveal>01 — Les offres</p>
         <h2 class="ho-display" id="offres-title" data-ho-reveal>Trois <span class="ho-y">formules</span></h2>
-        <p class="ho-sub" data-ho-reveal>Le pack réunit tout l’accompagnement, au club et en ligne. La programmation existe aussi seule, complète ou course à pied uniquement. Survolez un point pour le comparer d’une formule à l’autre.</p>
+        <p class="ho-sub" data-ho-reveal><b data-ho-when="avant">Disponibles à partir du lundi 14&nbsp;décembre. </b>Le pack réunit tout l’accompagnement, au club et en ligne. La programmation existe aussi seule, complète ou course à pied uniquement. Survolez un point pour le comparer d’une formule à l’autre.</p>
       </header>
 
       <div class="ho-offers" data-ho-offers>
         <article class="ho-offer ho-offer--key" data-ho-card>
           <p class="ho-offer__badge">Le plus complet</p>
           <h3 class="ho-offer__t">Pack</h3>
-          <p class="ho-price"><s class="ho-price__old" data-ho-strike>288&nbsp;€</s><b data-ho-count="189" data-ho-from="288">189</b><span>€</span></p>
-          <p class="ho-price__save">Vous économisez 99&nbsp;€</p>
+          <p class="ho-price"><s class="ho-price__old" data-ho-strike data-ho-pack-ref>288&nbsp;€</s><b data-ho-count="189" data-ho-from="288" data-ho-pack-prix>189</b><span>€</span></p>
+          <p class="ho-price__save">Vous économisez <span data-ho-pack-eco="288">99</span>&nbsp;€</p>
+          <p class="ho-launch-note" data-ho-when="avant promo"><span data-ho-when="avant">Prix de lancement, du 14 au 31&nbsp;décembre</span><span data-ho-when="promo">Prix de lancement jusqu’au 31&nbsp;décembre</span></p>
           <ul class="ho-feats">
             <li><button type="button" class="ho-feat is-on" data-feat="test"><i aria-hidden="true"></i>Phase de test au club · 2&nbsp;h</button></li>
             <li><button type="button" class="ho-feat is-on" data-feat="prog"><i aria-hidden="true"></i>Programmation complète 8 semaines</button></li>
@@ -180,7 +200,8 @@
             <li><button type="button" class="ho-feat is-on" data-feat="simu"><i aria-hidden="true"></i>Simulation au club à J-15 · 2&nbsp;h</button></li>
             <li><button type="button" class="ho-feat is-on" data-feat="plan"><i aria-hidden="true"></i>Plan de course</button></li>
           </ul>
-          <a class="btn btn--primary btn--lg ho-offer__cta" href="https://backoffice.bsport.io/customer/payment/shop-item/484561/?membership=1748" target="_blank" rel="noopener"><span data-roll>Réserver le pack</span><svg class="i"><use href="#i-arrow"/></svg></a>
+          <p class="btn btn--lg ho-offer__cta ho-soon" data-ho-when="avant"><span>Disponible le 14/12</span><svg class="i"><use href="#i-cal"/></svg></p>
+          <a class="btn btn--primary btn--lg ho-offer__cta" data-ho-when="promo apres" href="https://backoffice.bsport.io/customer/payment/shop-item/484561/?membership=1748" target="_blank" rel="noopener"><span data-roll>Réserver le pack</span><svg class="i"><use href="#i-arrow"/></svg></a>
         </article>
 
         <article class="ho-offer" data-ho-card>
@@ -196,7 +217,8 @@
             <li><button type="button" class="ho-feat" data-feat="simu"><i aria-hidden="true"></i>Simulation au club à J-15 · 2&nbsp;h</button></li>
             <li><button type="button" class="ho-feat" data-feat="plan"><i aria-hidden="true"></i>Plan de course</button></li>
           </ul>
-          <a class="btn btn--ghost btn--lg ho-offer__cta" href="https://backoffice.bsport.io/customer/payment/shop-item/484562/?membership=1748" target="_blank" rel="noopener"><span data-roll>Réserver le programme</span><svg class="i"><use href="#i-arrow"/></svg></a>
+          <p class="btn btn--lg ho-offer__cta ho-soon" data-ho-when="avant"><span>Disponible le 14/12</span><svg class="i"><use href="#i-cal"/></svg></p>
+          <a class="btn btn--ghost btn--lg ho-offer__cta" data-ho-when="promo apres" href="https://backoffice.bsport.io/customer/payment/shop-item/484562/?membership=1748" target="_blank" rel="noopener"><span data-roll>Réserver le programme</span><svg class="i"><use href="#i-arrow"/></svg></a>
         </article>
 
         <article class="ho-offer" data-ho-card>
@@ -212,7 +234,8 @@
             <li><button type="button" class="ho-feat" data-feat="simu"><i aria-hidden="true"></i>Simulation au club à J-15 · 2&nbsp;h</button></li>
             <li><button type="button" class="ho-feat" data-feat="plan"><i aria-hidden="true"></i>Plan de course</button></li>
           </ul>
-          <a class="btn btn--ghost btn--lg ho-offer__cta" href="https://backoffice.bsport.io/customer/payment/shop-item/484563/?membership=1748" target="_blank" rel="noopener"><span data-roll>Réserver le programme RUN</span><svg class="i"><use href="#i-arrow"/></svg></a>
+          <p class="btn btn--lg ho-offer__cta ho-soon" data-ho-when="avant"><span>Disponible le 14/12</span><svg class="i"><use href="#i-cal"/></svg></p>
+          <a class="btn btn--ghost btn--lg ho-offer__cta" data-ho-when="promo apres" href="https://backoffice.bsport.io/customer/payment/shop-item/484563/?membership=1748" target="_blank" rel="noopener"><span data-roll>Réserver le programme RUN</span><svg class="i"><use href="#i-arrow"/></svg></a>
         </article>
       </div>
       <p class="ho-feat-info" data-ho-feat-info aria-live="polite"><b>Survolez ou touchez un point</b> pour voir ce qu’il comprend.</p>
@@ -223,8 +246,8 @@
           <div><dt>4&nbsp;h de coaching au club (test + simulation)</dt><dd><span data-ho-count="180">180</span>&nbsp;€</dd></div>
           <div><dt>Programmation 8 semaines</dt><dd><span data-ho-count="89">89</span>&nbsp;€</dd></div>
           <div><dt>Plan de course</dt><dd><span data-ho-count="19">19</span>&nbsp;€</dd></div>
-          <div class="ho-detail__sum"><dt>Total au détail</dt><dd><s><span data-ho-count="288">288</span>&nbsp;€</s></dd></div>
-          <div class="ho-detail__pack"><dt>Pack</dt><dd><span data-ho-count="189">189</span>&nbsp;€</dd></div>
+          <div class="ho-detail__sum" data-ho-pack-ref><dt>Total au détail</dt><dd><s><span data-ho-count="288">288</span>&nbsp;€</s></dd></div>
+          <div class="ho-detail__pack"><dt>Pack</dt><dd><span data-ho-count="189" data-ho-pack-prix>189</span>&nbsp;€</dd></div>
         </dl>
       </div>
 
@@ -542,6 +565,6 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/legal.js?v=20261111" defer></script>
-<script src="assets/js/online-page.js?v=20261115" defer></script>
+<script src="assets/js/online-page.js?v=20261206" defer></script>
 </body>
 </html>
