@@ -31,9 +31,9 @@ const ON_OFFRES = [
     'run' => ['nom' => 'Programme RUN 8 semaines', 'court' => 'RUN', 'programme' => 'hyrox-run', 'club' => false, 'produit' => 'PREPA HYROX - PROGRAMME 8 SEMAINES RUN'],
     'programme' => ['nom' => 'Programme 8 semaines', 'court' => 'Programme', 'programme' => 'hyrox', 'club' => false, 'produit' => 'PREPA HYROX - PROGRAMME 8 SEMAINES'],
 ];
-// Réservation des créneaux au club (pack) : page bsport du club
-const ON_RESA_TEST = 'https://backoffice.bsport.io/c/1748/';
-const ON_RESA_SIMULATION = 'https://backoffice.bsport.io/c/1748/';
+// Séance test et simulation au club (pack) : rendez-vous pris directement auprès du club
+const ON_CLUB_TEL = '07 64 62 30 85';
+const ON_CLUB_TEL_LIEN = '+33764623085';
 
 const ON_SITE = 'https://zero26coachingclub.com';
 const ON_MAIL_FROM = 'site@zero26coachingclub.com';
@@ -556,7 +556,7 @@ function on_mail_welcome(array $m): bool
         . "    " . ON_SITE . "/online/\n\n"
         . "Connectez-vous avec cette adresse e-mail ({$m['email']}) : vous recevrez un code à 6 chiffres, sans mot de passe.\n\n"
         . "Première étape : choisir la date à laquelle vous démarrez votre programme de 8 semaines.\n"
-        . ($o['club'] ? "Depuis votre espace, réservez aussi votre séance test (2 h) et votre simulation (2 h) au club.\n" : '')
+        . ($o['club'] ? "Pour votre séance test (2 h) et votre simulation (2 h) au club, contactez directement le club ZERO26 pour prendre rendez-vous : " . ON_CLUB_TEL . " ou " . ON_MAIL_REPLY . ".\n" : '')
         . "\nNotre équipe vous appellera pour valider avec vous la mise en place de votre programme.\n\n"
         . "À très vite,\nL’équipe ZERO26.";
     return on_send_mail($m['email'], 'Votre espace HYROX Online est prêt', $body);
@@ -742,15 +742,14 @@ function on_prog_tests(array $prog): array
     return $prog['tests'] ? array_filter($all, fn($id) => in_array($id, $prog['tests'], true), ARRAY_FILTER_USE_KEY) : $all;
 }
 
-// Pack : réservation de la séance test et de la simulation au club (créneaux sur bsport)
+// Pack : séance test et simulation au club, sur rendez-vous pris directement auprès du club
 function on_render_club_booking(): string
 {
     return '<section class="on-sec on-club"><h2 class="on-h2">Au club</h2>'
-        . '<p class="on-help">Votre pack comprend deux séances de 2&nbsp;h avec votre coach&nbsp;: la séance test, avant la semaine&nbsp;1, et la simulation, en semaine&nbsp;7 (environ 15&nbsp;jours avant votre course). Les créneaux se réservent sur bsport.</p>'
-        . '<div class="on-club__btns">'
-        . '<a class="on-btn on-btn--grad" href="' . h(ON_RESA_TEST) . '" target="_blank" rel="noopener">Réserver ma séance test<small>2&nbsp;h</small></a>'
-        . '<a class="on-btn on-btn--ghost" href="' . h(ON_RESA_SIMULATION) . '" target="_blank" rel="noopener">Réserver ma simulation<small>2&nbsp;h</small></a>'
-        . '</div></section>';
+        . '<p class="on-help">Votre pack comprend deux séances de 2&nbsp;h avec votre coach&nbsp;: la séance test, avant la semaine&nbsp;1, et la simulation, en semaine&nbsp;7 (environ 15&nbsp;jours avant votre course).</p>'
+        . '<p class="on-help">Pour ces deux séances, veuillez contacter directement le club ZERO26 pour prendre rendez-vous&nbsp;: '
+        . '<a href="tel:' . h(ON_CLUB_TEL_LIEN) . '">' . h(ON_CLUB_TEL) . '</a> ou <a href="mailto:' . h(ON_MAIL_REPLY) . '">' . h(ON_MAIL_REPLY) . '</a>.</p>'
+        . '</section>';
 }
 
 // Bloc du programme qui contient la semaine $w (structure de hyrox.json), ou null

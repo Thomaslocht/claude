@@ -12,7 +12,7 @@ Page de présentation publique : **zero26coachingclub.com/hyrox-online.html**
 - l'espace du client est créé avec son prénom, son e-mail, son téléphone et l'offre achetée (pack, programme, programme RUN) ;
 - il reçoit tout de suite un e-mail « Votre espace HYROX Online est prêt » (depuis site@zero26coachingclub.com, réponses vers team@) ;
 - à sa première connexion, il choisit sa **date de démarrage** (jour 1 du programme) ; l'accès dure 10 semaines à partir de cette date ;
-- pack : son espace affiche « Réserver ma séance test » et « Réserver ma simulation » (2 h chacune), vers les créneaux bsport (prévoir 2 × 2 crédits dans le produit) ;
+- pack : son espace (et l'e-mail de bienvenue) lui demande de contacter directement le club pour prendre rendez-vous pour sa séance test et sa simulation (2 h chacune), avec le téléphone du club et team@ ;
 - team@zero26coachingclub.com et les coachs reçoivent une alerte « Nouvel achat » avec ses coordonnées : l'équipe le rappelle pour valider la mise en place.
 
 Les produits sont reconnus par leur **nom exact** dans bsport (liste dans l'espace coach, section « Achats bsport », et dans `ON_OFFRES`, `includes/online/app.php`) : renommer un produit dans bsport demande de changer ce nom dans le code. Un ancien membre qui rachète retrouve son espace (nouveau cycle si l'ancien est terminé).
