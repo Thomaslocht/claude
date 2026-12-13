@@ -478,6 +478,13 @@ on_page_start('Espace coach', $user, 'coach');
       </details>
       <?php $last = on_webhook_last(); $refus = on_webhook_last_refusal(); ?>
       <p class="on-help">Dernier appel reçu de bsport&nbsp;: <?= $last !== '' ? h($last) : 'aucun pour l’instant' ?>.</p>
+      <?php $journal = on_webhook_journal(); if ($journal): ?>
+      <details class="on-journal">
+        <summary>Derniers appels de bsport (<?= count($journal) ?>)</summary>
+        <ul><?php foreach ($journal as $j): ?><li><?= h($j) ?></li><?php endforeach; ?></ul>
+        <p class="on-help">Un achat non reconnu affiche les noms de produits lus dans la facture&nbsp;: ils doivent contenir l’un des noms ci-dessous.</p>
+      </details>
+      <?php endif; ?>
       <?php if ($refus !== '' && substr($refus, 0, 16) >= substr($last, 0, 16)): ?><p class="on-note on-note--warn">Dernier appel refusé&nbsp;: <?= h($refus) ?>.</p><?php endif; ?>
       <p class="on-help">Produits reconnus (nom exact dans la boutique bsport)&nbsp;: <?= h(implode(' · ', array_map(fn($o) => $o['produit'], ON_OFFRES))) ?>.</p>
     </div>

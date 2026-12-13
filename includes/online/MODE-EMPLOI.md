@@ -17,7 +17,7 @@ Page de présentation publique : **zero26coachingclub.com/hyrox-online.html**
 
 Les produits sont reconnus par leur **nom exact** dans bsport (liste dans l'espace coach, section « Achats bsport », et dans `ON_OFFRES`, `includes/online/app.php`) : renommer un produit dans bsport demande de changer ce nom dans le code. Un ancien membre qui rachète retrouve son espace (nouveau cycle si l'ancien est terminé).
 
-**Régler le webhook dans bsport** (une seule fois) : espace coach → « Achats bsport » → « Réglage dans bsport » : copier le lien (il contient une clé secrète, créée sur le serveur), puis dans bsport → Réglages → Webhooks → Ajouter un webhook → événement **invoice-pay** → coller le lien → Valider → Tester. Le dernier appel reçu s'affiche dans l'espace coach.
+**Régler le webhook dans bsport** (une seule fois) : espace coach → « Achats bsport » → « Réglage dans bsport » : copier le lien (il contient une clé secrète, créée sur le serveur), puis dans bsport → Réglages → Webhooks → Ajouter un webhook → événement **invoice-pay** → coller le lien → Valider → Tester. Le dernier appel reçu s'affiche dans l'espace coach, et « Derniers appels de bsport » garde les 20 derniers avec leur résultat. Un achat non reconnu y affiche les noms de produits lus dans la facture (jamais de donnée du client) : ils doivent contenir l'un des trois noms ci-dessus.
 
 **Ajouter un membre à la main** (en bas de l'espace coach, sans achat bsport) : prénom, e-mail, offre, téléphone, date de début. Le jour 1 du programme est la date de début : choisir un lundi de préférence. La fin de l'accès est proposée automatiquement (8 semaines + 2 semaines de marge). Le membre peut se connecter tout de suite avec son adresse.
 

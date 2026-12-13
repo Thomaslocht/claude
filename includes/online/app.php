@@ -44,7 +44,7 @@ const ON_SESSION_DAYS = 60;     // durée de connexion sur un appareil (prolong�
 const ON_DEFAULT_WEEKS = 10;    // accès par défaut : 8 semaines de programme + 2 de marge
 const ON_RETENTION_DAYS = 365;  // données d'un membre supprimées un an après sa date de fin
 const ON_COOKIE = 'z26on';
-const ON_ASSETS_V = '20261213'; // à changer après une modification de online.css ou online.js
+const ON_ASSETS_V = '20261213b'; // à changer après une modification de online.css ou online.js
 
 /* ---------- Base de données (un fichier SQLite dans zero26-data, hors du site) ---------- */
 
@@ -471,10 +471,56 @@ function on_webhook_last_refusal(): string
     return is_file($f) ? trim((string) file_get_contents($f)) : '';
 }
 
-// Dernier appel reçu de bsport (sans donnée personnelle), affiché dans l'espace coach
+// Dernier appel reçu de bsport (sans donnée personnelle), affiché dans l'espace coach,
+// et journal des 20 derniers appels (une ligne chacun) pour comprendre un achat non reconnu
 function on_webhook_log(string $result): void
 {
-    @file_put_contents(sl_data_dir() . '/bsport-dernier-appel.txt', on_now_str() . ' · ' . $result, LOCK_EX);
+    $line = on_now_str() . ' · ' . str_replace(["\r", "\n"], ' ', $result);
+    @file_put_contents(sl_data_dir() . '/bsport-dernier-appel.txt', $line, LOCK_EX);
+    $f = sl_data_dir() . '/bsport-journal.txt';
+    $old = is_file($f) ? (file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: []) : [];
+    @file_put_contents($f, implode("\n", array_slice(array_merge([$line], $old), 0, 20)) . "\n", LOCK_EX);
+}
+
+function on_webhook_journal(): array
+{
+    $f = sl_data_dir() . '/bsport-journal.txt';
+    return is_file($f) ? (file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: []) : [];
+}
+
+// Lignes d'une facture bsport, quelle que soit leur clé (line_items.data, line_items, lines, items)
+function on_invoice_lines(array $inv): array
+{
+    foreach ([['line_items', 'data'], ['line_items'], ['lines', 'data'], ['lines'], ['items']] as $path) {
+        $v = $inv;
+        foreach ($path as $k) $v = is_array($v) ? ($v[$k] ?? null) : null;
+        if (is_array($v) && array_is_list($v) && $v) return array_values(array_filter($v, 'is_array'));
+    }
+    return [];
+}
+
+// Textes d'une ligne de facture (nom du produit, description…), y compris dans ses sous-objets (2 niveaux)
+function on_line_texts(array $line, int $depth = 0): array
+{
+    $out = [];
+    foreach ($line as $k => $v) {
+        if (in_array((string) $k, ['customer', 'consumer', 'user', 'email', 'phone', 'first_name', 'last_name'], true)) continue;
+        if (is_string($v) && trim($v) !== '' && mb_strlen($v) <= 300) $out[] = trim($v);
+        elseif (is_array($v) && $depth < 2) $out = array_merge($out, on_line_texts($v, $depth + 1));
+    }
+    return $out;
+}
+
+// Nom lisible d'une ligne (pour le journal) : description, nom ou libellé
+function on_line_label(array $line): string
+{
+    foreach (['description', 'name', 'label', 'title', 'product_name'] as $k) {
+        if (is_string($line[$k] ?? null) && trim($line[$k]) !== '') return mb_substr(trim($line[$k]), 0, 80);
+    }
+    foreach (['product', 'item', 'offer', 'price'] as $k) {
+        if (is_array($line[$k] ?? null) && ($l = on_line_label($line[$k])) !== '') return $l;
+    }
+    return '';
 }
 
 function on_webhook_last(): string
@@ -490,24 +536,35 @@ function on_bsport_invoice(array $inv): string
     $facture = is_string($inv['id'] ?? null) ? substr($inv['id'], 0, 80) : '';
     if ($facture === '') return 'ignoré : facture sans identifiant';
     $paid = ($inv['status'] ?? '') === 'paid' || (isset($inv['amount_due']) && (int) $inv['amount_due'] === 0);
-    if (!$paid) return 'ignoré : facture non payée';
+    if (!$paid) return 'ignoré : facture non payée (statut « ' . mb_substr((string) ($inv['status'] ?? ''), 0, 30) . ' »)';
 
     // Offre achetée (la plus complète si la facture en contient plusieurs)
     $offre = null;
     $produit = '';
     $montant = 0;
     $prio = ['pack' => 0, 'programme' => 1, 'run' => 2]; // le pack d'abord, puis le programme complet
-    foreach ((array) ($inv['line_items']['data'] ?? []) as $line) {
-        if (!is_array($line) || in_array($line['item_type'] ?? '', ['refund', 'consumer_giftcard'], true)) continue;
-        $k = on_offre_from_product((string) ($line['description'] ?? ''));
-        if ($k === null || !isset($prio[$k])) continue;
-        if ($offre === null || $prio[$k] < $prio[$offre]) {
-            $offre = $k;
-            $produit = mb_substr((string) $line['description'], 0, 160);
-            $montant = (int) ($line['line_total'] ?? $line['tax_included_amount'] ?? 0);
+    $lines = on_invoice_lines($inv);
+    foreach ($lines as $line) {
+        if (in_array($line['item_type'] ?? '', ['refund', 'consumer_giftcard'], true)) continue;
+        // Le nom du produit est cherché dans tous les textes de la ligne (description, nom, sous-objets)
+        foreach (on_line_texts($line) as $txt) {
+            $k = on_offre_from_product($txt);
+            if ($k === null || !isset($prio[$k])) continue;
+            if ($offre === null || $prio[$k] < $prio[$offre]) {
+                $offre = $k;
+                $produit = mb_substr($txt, 0, 160);
+                $montant = (int) ($line['line_total'] ?? $line['tax_included_amount'] ?? $line['amount'] ?? 0);
+            }
         }
     }
-    if ($offre === null) return 'ignoré : pas un produit HYROX Online';
+    if ($offre === null) {
+        // Pour l'espace coach : les noms des produits lus (jamais de donnée du client), ou les champs reçus
+        if (!$lines) return 'ignoré : aucune ligne de facture lue (champs reçus : ' . implode(', ', array_slice(array_map('strval', array_keys($inv)), 0, 20)) . ')';
+        $labels = array_values(array_filter(array_map('on_line_label', $lines)));
+        return 'ignoré : pas un produit HYROX Online (' . ($labels
+            ? 'produits lus : « ' . implode(' », « ', array_slice($labels, 0, 4)) . ' »'
+            : 'aucun nom de produit lu, champs de la ligne : ' . implode(', ', array_slice(array_map('strval', array_keys($lines[0])), 0, 20))) . ')';
+    }
 
     $c = is_array($inv['customer'] ?? null) ? $inv['customer'] : [];
     $email = sl_clean_email($c['email'] ?? '');
