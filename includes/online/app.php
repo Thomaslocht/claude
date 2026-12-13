@@ -44,7 +44,7 @@ const ON_SESSION_DAYS = 60;     // durée de connexion sur un appareil (prolong�
 const ON_DEFAULT_WEEKS = 10;    // accès par défaut : 8 semaines de programme + 2 de marge
 const ON_RETENTION_DAYS = 365;  // données d'un membre supprimées un an après sa date de fin
 const ON_COOKIE = 'z26on';
-const ON_ASSETS_V = '20261117'; // à changer après une modification de online.css ou online.js
+const ON_ASSETS_V = '20261213'; // à changer après une modification de online.css ou online.js
 
 /* ---------- Base de données (un fichier SQLite dans zero26-data, hors du site) ---------- */
 
@@ -790,7 +790,13 @@ function on_render_sources(array $s, array $values): string
             ? 'vitesse critique <b>' . h(on_fmt_value($tests[$ref], (float) $r['valeur'])) . '</b> (tests du ' . h(on_fmt_date($r['date_test'], 'annee')) . ')'
             : h($tests[$ref]['nom']) . ' <b>' . h(on_fmt_value($tests[$ref], (float) $r['valeur'])) . '</b> (test du ' . h(on_fmt_date($r['date_test'], 'annee')) . ')';
     }
-    $out = $items ? '<p class="on-sources">Calculé d’après : ' . implode(' · ', $items) . '.</p>' : '';
+    // Lexique des termes employés dans la séance (« lexique » du programme)
+    $out = !empty($s['lexique'])
+        ? '<dl class="on-lexique"><dt class="on-lexique__t">Lexique</dt>'
+            . implode('', array_map(fn($e) => '<div><dt>' . h($e['terme']) . '</dt><dd>' . h($e['definition']) . '</dd></div>', $s['lexique']))
+            . '</dl>'
+        : '';
+    $out .= $items ? '<p class="on-sources">Calculé d’après : ' . implode(' · ', $items) . '.</p>' : '';
     $missing = on_missing_refs($s, $values);
     if ($missing) {
         $names = array_map(fn($ref) => $tests[$ref]['mesure'] === 'vc' ? 'tests 1 200 m et 3 600 m' : $tests[$ref]['nom'], $missing);

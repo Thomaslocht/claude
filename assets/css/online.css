@@ -247,6 +247,12 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 .on-progress-delta.is-better { color: var(--k); }
 @media (max-width: 420px) { .on-loads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .on-sources { padding-top: 12px; border-top: 1px solid var(--line-2); font-size: 13px; line-height: 1.5; color: var(--fg-3); }
+.on-lexique { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line-2); }
+.on-lexique__t { flex-basis: 100%; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); }
+.on-lexique > div { display: flex; gap: 6px; align-items: baseline; max-width: 100%; padding: 5px 10px; border-radius: 8px; background: var(--bg-3); font-size: 13px; line-height: 1.4; }
+.on-lexique > div dt { flex: none; font-weight: 700; color: var(--fg); }
+.on-lexique dd { margin: 0; color: var(--fg-2); }
+.on-lexique + .on-sources { padding-top: 0; border-top: 0; }
 .on-quote { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--line); font-size: 15px; }
 
 /* ---------- Formulaires ---------- */

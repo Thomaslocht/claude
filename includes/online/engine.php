@@ -442,6 +442,15 @@ function on_programme(string $id): array
         $err[] = '« semaines » doit être une liste [ … ] d’au moins une semaine.';
         return $cache[$id] = $res;
     }
+    // Lexique : [{ "terme": "EF", "definition": "…" }], expliqué sous chaque séance qui emploie le terme
+    $lexique = [];
+    foreach ((array) ($data['lexique'] ?? []) as $k => $e) {
+        if (!is_array($e) || !is_string($e['terme'] ?? null) || trim($e['terme']) === '' || !is_string($e['definition'] ?? null) || trim($e['definition']) === '') {
+            $err[] = '« lexique », entrée ' . ((int) $k + 1) . ' : il faut un « terme » et une « definition ».';
+            continue;
+        }
+        $lexique[] = ['terme' => trim($e['terme']), 'definition' => trim($e['definition'])];
+    }
 
     foreach ($weeks as $wi => $w) {
         $wn = $wi + 1;
@@ -507,6 +516,7 @@ function on_programme(string $id): array
                 }
                 $seance['blocs'][] = $bloc;
             }
+            $seance['lexique'] = on_seance_lexique($seance, $lexique);
             $week['seances'][] = $seance;
             $res['seances'][$sid] = $seance;
         }
@@ -516,6 +526,23 @@ function on_programme(string $id): array
     }
     $res['ok'] = !$err;
     return $cache[$id] = $res;
+}
+
+// Termes du lexique employés dans une séance (titre, description, blocs, lignes). Une abréviation en
+// majuscules (EF, S1, R =) se cherche telle quelle ; un terme avec des minuscules, sans tenir compte de la casse.
+function on_seance_lexique(array $s, array $lexique): array
+{
+    if (!$lexique) return [];
+    $txt = [$s['titre'], $s['description']];
+    foreach ($s['blocs'] as $b) {
+        $txt[] = $b['titre'];
+        $txt[] = $b['note'];
+        foreach ($b['lignes'] as $l) $txt[] = $l['texte'];
+    }
+    $txt = implode("\n", $txt);
+    return array_values(array_filter($lexique, fn($e) => $e['terme'] === mb_strtoupper($e['terme'])
+        ? str_contains($txt, $e['terme'])
+        : mb_stripos($txt, $e['terme']) !== false));
 }
 
 function on_check_intensity($int, array $tests, string $at, array &$err): ?array
@@ -559,8 +586,8 @@ function on_check_intensity($int, array $tests, string $at, array &$err): ?array
         return null;
     }
     $distance = $int['distance'] ?? null;
-    if ($distance !== null && (!on_is_pace($test) || !is_int($distance) || $distance <= 0)) {
-        $err[] = "$at : « distance » (en mètres, nombre entier) ne s’applique qu’à une allure de course.";
+    if ($distance !== null && (!(on_is_pace($test) || $test['mesure'] === 'temps') || !is_int($distance) || $distance <= 0)) {
+        $err[] = "$at : « distance » (en mètres, nombre entier) ne s’applique qu’à une allure de course ou d’ergomètre.";
         $distance = null;
     }
     return ['ref' => $ref, 'type' => $type, 'value' => is_array($value) ? array_values($value) : $value, 'distance' => $distance];

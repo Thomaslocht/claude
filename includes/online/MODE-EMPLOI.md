@@ -92,11 +92,17 @@ Le plus simple : demander la modification à Claude, qui vérifie le fichier et 
 | `{ "ref": "row_1000", "type": "power", "value": 80 }` | 80 % des watts du 1K : 210 W |
 | `{ "ref": "back_squat_1rm", "type": "percent", "value": 75 }` | 75 % du 1RM estimé, arrondi à 2,5 kg : 82,5 kg |
 
+- **Conventions du club** : EF = 65 à 70 % de la VC → `{ "ref": "run_vc", "type": "speed", "value": [65, 70] }` ; S1 = 82 % de la VC (`"value": 82`) ; S2 = la VC (`"value": 100`).
+- **Allures ergomètres** (`ski_1000` pour le SkiErg, `row_1000` pour le RowErg), en /500 m d'après le test 1K : @race pace duo = l'allure moyenne du test, telle quelle → `{ "ref": "ski_1000", "type": "offset", "value": 0, "distance": 600 }` ; @race pace solo = la même + 10" → `"value": 10` ; « race pace solo − 10" » → `0` ; « race pace solo + 5 à 10" » → `[15, 20]`. Exemple : test à 1:45 /500 m → duo 1:45, solo 1:55. `distance` ajoute le temps de la répétition (« soit 2:18 le 600 m »).
 - Plusieurs cibles sur la même ligne : une liste, par exemple `"intensite": [ { … }, { … } ]`.
 - Écrire le pourcentage dans le texte de la ligne (« 5 reps à 50 % ») : tant que le test n'est pas saisi, aucune charge ni allure n'est affichée, et une note en bas de séance indique le test manquant.
 - Les charges femme / homme et `@raceweight` restent écrites dans le texte (`@8/12,5`).
 - La structure du programme se règle dans `"structure"`, en tête du fichier : pour chaque bloc, un `titre`, ses `semaines` (première et dernière : `[1, 4]`), les types de séances (`seances`) et, si besoin, ses `tests`. Elle s'affiche dans l'aperçu coach et dans l'onglet Programme des membres, avec le bloc de la semaine mis en avant.
 - `theme` d'une semaine : seulement ce qui la distingue (« Semaine des tests », « Test 5 km cette semaine »…) ; le bloc s'affiche déjà à part.
+
+### Le lexique
+
+`"lexique"`, en tête de `hyrox.json` : une liste de `{ "terme": "EF", "definition": "…" }`. Sous chaque séance, l'espace explique les termes qu'elle emploie (titre, description, blocs, lignes). Une abréviation en majuscules (`EF`, `S1`, `R =`) se cherche telle quelle ; un terme avec des minuscules (`@race pace solo`, `For time`), sans tenir compte des majuscules. Le lexique de la page publique (`hyrox-online.html`, « Lire une séance ») est à part.
 
 ### Ajouter un test
 
