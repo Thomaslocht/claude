@@ -544,13 +544,17 @@
           "blocs": [
             { "titre": "Échauffement", "note": "comme les semaines 2 et 3", "texte": "5' RowErg ou SkiErg : 3' focus technique, easy, fréquence inférieure à 25/min, puis 2 × 15\" / 45\" (sprint / récupération)" },
             {
-              "titre": "Intervalles", "note": "allures des 600, 400 et 200 m comme les semaines 2 et 3",
+              "titre": "SkiErg", "note": "allures des 600, 400 et 200 m comme les semaines 2 et 3",
               "lignes": [
                 "1 × 800 m @race pace solo + 5 à 10\"",
                 "2 × 600 m @race pace solo · R = 2'",
                 "3 × 400 m @race pace solo − 10\" · R = 1'30\"",
                 "4 × 200 m @race pace duo · R = 1'"
               ]
+            },
+            {
+              "titre": "RowErg", "note": "mêmes allures",
+              "lignes": [ "1 × 800 m", "2 × 600 m · R = 2'", "3 × 400 m · R = 1'30\"", "4 × 200 m · R = 1'" ]
             }
           ]
         },
