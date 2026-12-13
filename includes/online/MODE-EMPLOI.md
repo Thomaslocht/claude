@@ -21,13 +21,13 @@ Les produits sont reconnus par leur **nom exact** dans bsport (liste dans l'espa
 
 **Ajouter un membre à la main** (en bas de l'espace coach, sans achat bsport) : prénom, e-mail, offre, téléphone, date de début. Le jour 1 du programme est la date de début : choisir un lundi de préférence. La fin de l'accès est proposée automatiquement (8 semaines + 2 semaines de marge). Le membre peut se connecter tout de suite avec son adresse.
 
-**Les tests** : l'athlète les saisit lui-même dans « Mes tests » (et peut supprimer une erreur de saisie). Le coach peut aussi les saisir depuis la fiche du membre (« Saisir un test ou un re-test »). Temps au format `3:40` ou `1:24:40`, 1RM en kg (`110` ou `82,5`). Chaque résultat sert tout de suite au calcul, sans validation.
+**Les tests** : l'athlète les saisit lui-même dans « Mes tests » (et peut supprimer une erreur de saisie). Le coach peut aussi les saisir depuis la fiche du membre (« Saisir un test ou un re-test »). Temps au format `3:40` ou `1:24:40`, charge en kg (`100` ou `82,5`). Chaque résultat sert tout de suite au calcul, sans validation.
 
 Les références du calculateur :
 
 - **Vitesse critique** : calculée seule dès que les tests 1 200 m et 3 600 m sont saisis. Elle donne le seuil 1 (82 % de la VC), le seuil 2 (= VC), les trois domaines d'intensité (modéré, élevé, sévère) et la réserve D′. Le **test 5 km** (semaine 5) l'affine : une fois saisi, la VC est calculée sur les trois chronos pour les séances qui suivent sa date (les séances d'avant gardent la VC des deux tests). Il peut aussi remplacer un des deux tests de base s'il manque.
 - **1K ROW et 1K SKI** : le temps saisi donne la puissance moyenne en watts (formule Concept2).
-- **1RM** (back squat, strict press…) : l'espace affiche les charges de 50 à 90 % ; les séances utilisent ces %.
+- **3RM** (back squat, strict press) : l'athlète saisit la charge soulevée sur ses 3 répétitions. L'espace en estime le 1RM (le 3RM vaut environ 90 % du 1RM : 3RM ÷ 0,90) et affiche les charges de 50 à 90 % de ce 1RM estimé ; les % des séances s'appliquent à ce 1RM estimé.
 - **METCON HYROX** (au club, avant la semaine 1, pour établir le niveau ; format à venir, entre 20 et 40 min) et **Simulation HYROX** (au club, semaine 7, environ 15 jours avant la course) : deux tests séparés, chacun un temps de référence ; au re-test, l'espace affiche la progression depuis le premier.
 
 **Re-test** : saisir le nouveau résultat avec sa date. Il s'applique aux séances ultérieures. Les séances d'avant gardent l'ancien résultat, et l'historique est conservé.
@@ -46,6 +46,7 @@ Les fichiers sont dans le site, enregistrés sur GitHub :
 
 - `includes/online/programmes/hyrox.json` : semaines → séances → blocs → lignes ; la variante `run` (dans `"variantes"`) donne le programme RUN seul : les séances `run` du même fichier, avec ses propres blocs, thèmes et tests ;
 - `includes/online/tests.json` : les tests de référence.
+- `includes/online/programmes/archives/` : copies datées des versions précédentes (jamais lues par le site), par exemple avant la mise à jour des semaines 1 à 3 du 13/12/2026.
 
 Le plus simple : demander la modification à Claude, qui vérifie le fichier et le publie. On peut aussi modifier le fichier sur GitHub (bouton crayon) : la publication est automatique.
 
@@ -80,7 +81,7 @@ Le plus simple : demander la modification à Claude, qui vérifie le fichier et 
 
 ### Les cibles calculées (« intensite »)
 
-| Écriture | Résultat (VC 4:10 /km, 1K ROW 3:40, squat 110 kg) |
+| Écriture | Résultat (VC 4:10 /km, 1K ROW 3:40, 3RM squat 100 kg, soit un 1RM estimé ≈ 111 kg) |
 | --- | --- |
 | `{ "ref": "run_vc", "type": "domaine", "value": "modere" }` | domaine modéré : plus lent que 5:05 /km |
 | `{ "ref": "run_vc", "type": "domaine", "value": "eleve" }` | domaine élevé : 4:10 – 5:05 /km |
@@ -89,7 +90,7 @@ Le plus simple : demander la modification à Claude, qui vérifie le fichier et 
 | `{ "ref": "run_vc", "type": "speed", "value": 100, "distance": 800 }` | 4:10 /km, soit 3:20 le 800 m |
 | `{ "ref": "run_vc", "type": "speed", "value": [90, 100] }` | fourchette : 4:38 – 4:10 /km |
 | `{ "ref": "row_1000", "type": "power", "value": 80 }` | 80 % des watts du 1K : 210 W |
-| `{ "ref": "back_squat_1rm", "type": "percent", "value": 75 }` | 75 % du 1RM, arrondi à 2,5 kg : 82,5 kg |
+| `{ "ref": "back_squat_1rm", "type": "percent", "value": 75 }` | 75 % du 1RM estimé, arrondi à 2,5 kg : 82,5 kg |
 
 - Plusieurs cibles sur la même ligne : une liste, par exemple `"intensite": [ { … }, { … } ]`.
 - Écrire le pourcentage dans le texte de la ligne (« 5 reps à 50 % ») : tant que le test n'est pas saisi, aucune charge ni allure n'est affichée, et une note en bas de séance indique le test manquant.
@@ -109,6 +110,7 @@ Dans `tests.json`, ajouter par exemple :
 - Chrono seul (METCON, simulation) : `"mesure": "chrono"`.
 - `note` (facultatif) : une ligne affichée sous le nom du test dans « Mes tests » (quand et où il se passe).
 - Répétitions : `"mesure": "reps"`.
+- Test de charge sur plusieurs répétitions : `"rm": 3` et `"pct_1rm": 90` (la part du 1RM que représente ce test). L'athlète saisit la charge de son 3RM ; le 1RM est estimé (3RM ÷ 0,90) et sert aux % des séances. C'est le cas du back squat et du strict press (identifiants `back_squat_1rm` et `strict_press_1rm`, gardés tels quels).
 - Ne jamais changer l'identifiant d'un test déjà utilisé : les résultats des membres y sont rattachés.
 
 ### Ajouter un programme (ATHX plus tard)

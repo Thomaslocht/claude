@@ -844,11 +844,13 @@ function on_render_test_now(array $t, ?array $cur, array $hist, string $missingH
     $v = (float) $cur['valeur'];
     $out = '<p class="on-test__v"><b>' . h(on_fmt_value($t, $v)) . '</b>';
     if ($t['mesure'] === 'temps') $out .= '<span>' . h(on_fmt_base($t, $v)) . ($t['watts'] ? ' de moyenne' : '') . '</span>';
+    // Test en 3RM : le 1RM est estimé (3RM ≈ 90 % du 1RM), les charges en % s'appliquent à ce 1RM
+    if ($t['mesure'] === 'charge' && $t['rm'] > 1) $out .= '<span>1RM estimé ≈ ' . h(on_fmt_num(on_round(on_1rm($t, $v), 0.5))) . "\u{00A0}" . h($t['unite']) . '</span>';
     $out .= '</p><p class="on-help">Test du ' . h(on_fmt_date($cur['date_test'], 'annee')) . '</p>';
 
     if ($t['mesure'] === 'charge') {
-        $out .= '<ul class="on-loads" aria-label="Charges calculées">';
-        foreach ([50, 60, 70, 75, 80, 90] as $p) $out .= '<li><span>' . $p . "\u{00A0}%</span><b>" . h(on_fmt_num(on_round($v * $p / 100, $t['arrondi']))) . '</b></li>';
+        $out .= '<ul class="on-loads" aria-label="Charges calculées' . ($t['rm'] > 1 ? ', en % du 1RM estimé' : '') . '">';
+        foreach ([50, 60, 70, 75, 80, 90] as $p) $out .= '<li><span>' . $p . "\u{00A0}%</span><b>" . h(on_fmt_num(on_round(on_1rm($t, $v) * $p / 100, $t['arrondi']))) . '</b></li>';
         $out .= '</ul>';
     }
     // Progression depuis le premier test validé (METCON, simulation, chronos)

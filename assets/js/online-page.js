@@ -1,7 +1,7 @@
 /* ==========================================================================
    ZERO26. Coaching Club — page HYROX Online
    Calculateur d'exemple (vitesse critique et domaines d'intensité, watts des
-   ergomètres, charges en % du 1RM), aperçu interactif de l'espace en ligne,
+   ergomètres, charges en % du 1RM estimé depuis le 3RM), aperçu interactif de l'espace en ligne,
    course HYROX type, comparaison des offres, mode jour / nuit et animations
    (GSAP + ScrollTrigger, assets/vendor).
    Sans ce script, ou avec « réduire les animations », la page reste complète :
@@ -78,7 +78,9 @@
     kmh: v => fmtNum(v, 1)
   };
 
-  const state = { t1200: 264, t3600: 864, row: 220, ski: 238, squat: 110, press: 55 };
+  const state = { t1200: 264, t3600: 864, row: 220, ski: 238, squat: 100, press: 50 };
+  // Tests en 3RM : le 1RM est estimé (3RM ≈ 90 % du 1RM), comme on_1rm() dans engine.php
+  const RM3 = .9;
 
   const compute = () => {
     const out = {};
@@ -95,13 +97,13 @@
     }
     out.row_w = [watts(state.row, 1000), 'int'];
     out.ski_w = [watts(state.ski, 1000), 'int'];
-    out.sq50 = [step(state.squat * .5, 2.5), 'kg'];
-    out.sq75 = [step(state.squat * .75, 2.5), 'kg'];
-    out.sq90 = [step(state.squat * .9, 2.5), 'kg'];
-    out.pr50 = [step(state.press * .5, 2.5), 'kg'];
-    out.pr75 = [step(state.press * .75, 2.5), 'kg'];
-    out.pr90 = [step(state.press * .9, 2.5), 'kg'];
-    out.pp60 = [step(state.press * .6, 2.5), 'kg'];
+    const sq = state.squat / RM3;
+    const pr = state.press / RM3;
+    for (const p of [40, 50, 60, 75, 90]) {
+      out[`sq${p}`] = [step(sq * p / 100, 2.5), 'kg'];
+      out[`pr${p}`] = [step(pr * p / 100, 2.5), 'kg'];
+    }
+    out.pp60 = [step(pr * .6, 2.5), 'kg'];
     return out;
   };
   let current = compute();
@@ -176,24 +178,28 @@
   // Une charge ne s'affiche que si le test correspondant existe ; les résultats des tests sont à part.
   const OUT = (key, unit = '') => `<span class="ho-pace"><b data-ho-out="${key}"></b>${unit ? `<small>${unit}</small>` : ''}</span>`;
   const SHOW = key => `<span class="ho-pace"><b data-ho-show="${key}"></b></span>`;
-  const TEST_RUN = 'Au mieux, sur piste ou parcours plat. Entrez ensuite votre chrono dans «&nbsp;Mes tests&nbsp;».';
+  const RANGE = (a, b, unit) => `<span class="ho-pace"><b><span data-ho-out="${a}"></span><i>–</i><span data-ho-out="${b}"></span></b><small>${unit}</small></span>`;
+  const TEST_RUN = 'Effort max, sur piste ou parcours plat. Entrez ensuite votre chrono dans «&nbsp;Mes tests&nbsp;».';
+  const RUN_ECH = ['Échauffement', '', [["15' EF (capacité à parler aisément)"], ['3 × 15" / 45"&nbsp;: accélérations progressives / récupération'], ["2' EF"]]];
+  const RUN_RAC = ['Retour au calme', '', [["10' EF (récupération)"]]];
+  const RPE_3RM = 'Aucune idée de votre 1RM&nbsp;? RPE 7/10 maximum sur les séries de montée vers le 3RM&nbsp;: seules la série de test, voire celle du retest, montent autour de 9–10/10.';
   const DAYS = [
     {
-      d: 'L', tag: 'RUN', t: 'Test 1 200 m + endurance fondamentale', desc: 'Avec le test 3 600 m du jour 5, il détermine votre vitesse critique.',
-      blocs: [['Test 1 200 m', '', [[TEST_RUN]]], ['Endurance fondamentale', '', [['Retour au calme en aisance respiratoire']]]],
+      d: 'L', tag: 'RUN', t: 'Test 1 200 m + endurance fondamentale', desc: "Durée ≈ 35'. Avec le test 3 600 m du jour 5, il détermine votre vitesse critique.",
+      blocs: [RUN_ECH, ['Test 1 200 m', '', [[TEST_RUN]]], RUN_RAC],
       res: [['Test 1 200 m', SHOW('t1200')]]
     },
     {
-      d: 'M', tag: 'FORCE', t: 'LOWER + METCON HYROX', desc: 'Test 1RM back squat.',
+      d: 'M', tag: 'FORCE', t: 'LOWER + METCON HYROX', desc: 'Test 3RM back squat&nbsp;: votre 1RM en est estimé.',
       blocs: [
-        ['Warm up', '2 sets', [['Hip CAR’s&nbsp;: 5 par côté'], ['Jefferson curls&nbsp;: 5 reps lentes'], ['Overhead plate squats&nbsp;: 5 reps, 4" de pause en bas']]],
-        ['Back squats', 'test 1RM', [['10 reps à vide'], ['5 reps à 50&nbsp;%', OUT('sq50', 'kg')], ['3 reps à 75&nbsp;%', OUT('sq75', 'kg')], ['1 rep à 90&nbsp;%', OUT('sq90', 'kg')], ['Puis 3 essais au maximum pour le 1RM']]],
+        ['Échauffement / mobilité', '2 sets', [['Posture de l’enfant / sphinx&nbsp;: 5 × 5"'], ['Hip CAR’s&nbsp;: 5 par côté'], ['Jefferson curls&nbsp;: 5 reps lentes'], ['OH plate squats ou goblet squats KB/DB&nbsp;: 5 reps, 5" de pause en bas'], ['Abduction des hanches (plate ou élastique)&nbsp;: 15 par côté']]],
+        ['Back squats', 'test 3RM', [['10 reps à vide'], ['10 reps à 40–50&nbsp;%', RANGE('sq40', 'sq50', 'kg')], ['6 reps à 50–60&nbsp;%', RANGE('sq50', 'sq60', 'kg')], ['3 reps à 75&nbsp;%', OUT('sq75', 'kg')], ['3 reps max&nbsp;: autour de 90&nbsp;% du 1RM', OUT('sq90', 'kg')], ['Retest si besoin, plus ou moins lourd'], [RPE_3RM]]],
         ['Plyo', '4 sets · R = 1\'30"', [['3 duo DB squat jumps @8/12,5 > 3 horizontal jumps, intention maximale, au poids du corps']]],
-        ['Romanian deadlifts (7/10 cm)', 'R = 1\'30"', [['4 × 6 @RER2']]],
-        ['HYROX conditioning', '4 rounds, for time', [['20 cals EchoBike'], ['20 m sled push @raceweight'], ['20 m walking lunges @raceweight']]],
+        ['Romanian deadlifts', 'R = 1\'30"', [['4 × 6 @RER2']]],
+        ['HYROX conditioning', '4 rounds, for time', [['15 / 20 cals EchoBike (femme / homme), ou Bike'], ['20 m sled push @raceweight'], ['20 m walking lunges @raceweight']]],
         ['Access. 1 · Sandbag carries > dead hang', '3 sets · R = 1\'', [['50 m UBK @poids max > dead hang, max time']]]
       ],
-      res: [['Back squat 1RM', SHOW('squat')]]
+      res: [['Back squat 3RM', SHOW('squat')]]
     },
     {
       d: 'M', tag: 'ERG', t: 'Test 1K SKI + 1K ROW', desc: 'Commencez par le SkiErg. Ergomètre réglé sur la distance et en watts, pour le chrono final et la puissance moyenne.',
@@ -207,21 +213,21 @@
     },
     { d: 'J', rest: true },
     {
-      d: 'V', tag: 'RUN', t: 'Test 3 600 m + endurance fondamentale', desc: 'Avec le test 1 200 m, il détermine votre vitesse critique.',
-      blocs: [['Test 3 600 m', '', [[TEST_RUN]]], ['Endurance fondamentale', '', [['Retour au calme en aisance respiratoire']]]],
+      d: 'V', tag: 'RUN', t: 'Test 3 600 m + endurance fondamentale', desc: 'Même protocole que le test 1 200 m du jour 1. Avec lui, il détermine votre vitesse critique.',
+      blocs: [RUN_ECH, ['Test 3 600 m', '', [[TEST_RUN]]], RUN_RAC],
       res: [['Test 3 600 m', SHOW('t3600')], ['Vitesse critique (seuil 2)', OUT('vc_pace', '/km')], ['Seuil 1', OUT('s1_pace', '/km')]]
     },
     {
-      d: 'S', tag: 'FORCE', t: 'UPPER + METCON HYROX', desc: 'Test 1RM strict press.',
+      d: 'S', tag: 'FORCE', t: 'UPPER + METCON HYROX', desc: 'Test 3RM strict press&nbsp;: votre 1RM en est estimé.',
       blocs: [
-        ['Warm up', '', [['10 Y raises'], ['10 behind the neck press (à vide)'], ['10 scapular push ups']]],
-        ['Strict press', 'test 1RM', [['10 reps à vide'], ['5 reps à 50&nbsp;%', OUT('pr50', 'kg')], ['3 reps à 75&nbsp;%', OUT('pr75', 'kg')], ['1 rep à 90&nbsp;%', OUT('pr90', 'kg')], ['Puis 3 essais au maximum pour le 1RM']]],
+        ['Échauffement / mobilité', '', [['5 postures de l’enfant / sphinx'], ['10 rotations externes d’épaules'], ['10 Y raises'], ['10 scapular push ups / pull ups'], ['Superman + hollow&nbsp;: 20" / 20"']]],
+        ['Strict press', 'test 3RM', [['10 reps à vide'], ['6 reps à 40–50&nbsp;%', RANGE('pr40', 'pr50', 'kg')], ['6 reps à 50–60&nbsp;%', RANGE('pr50', 'pr60', 'kg')], ['3 reps à 75&nbsp;%', OUT('pr75', 'kg')], ['3 reps max&nbsp;: autour de 90&nbsp;% du 1RM', OUT('pr90', 'kg')], ['Retest si besoin, mêmes consignes que pour le back squat']]],
         ['Pull ups', '', [['1 × AMRAP, jusqu’à l’échec (avec élastique si besoin, pour au moins 6 reps)'], ['Puis 5 sets&nbsp;: AMRAP / 2 reps, départ toutes les 1\'30"']]],
         ['HYROX conditioning 1', '3 sets · R = 90"', [['5 push presses @60&nbsp;%', OUT('pp60', 'kg')], ['15 wall ball shots @9/12'], ['30" wall ball overhead hold']]],
         ['Repos', '', [["2'"]]],
-        ['HYROX conditioning 2', "EMOM 16'", [['Minute 1 · X wall ball shots @6/9'], ['Minute 2 · X cals RowErg']]]
+        ['HYROX conditioning 2', "EMOM 16' · 8 tours", [['Minute 1 · Wall balls&nbsp;: atteindre 15 à 20 reps @raceweight'], ['Minute 2 · Cals RowErg ou SkiErg&nbsp;: atteindre X cals'], ['Objectif&nbsp;: 40" d’effort / 20" de repos dans chaque minute'], ['Être régulier sur le nombre de reps et de calories à chaque tour']]]
       ],
-      res: [['Strict press 1RM', SHOW('press')]]
+      res: [['Strict press 3RM', SHOW('press')]]
     },
     { d: 'D', rest: true }
   ];

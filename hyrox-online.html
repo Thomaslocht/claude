@@ -299,7 +299,7 @@
         <li><b>Vitesse critique</b><span>Deux chronos, 1&nbsp;200 et 3&nbsp;600&nbsp;m (puis le 5&nbsp;km en semaine 5 pour affiner)&nbsp;: vos seuils et vos domaines d’intensité</span></li>
         <li><b>1K ROW</b><span>Temps et puissance moyenne en watts</span></li>
         <li><b>1K SKI</b><span>Temps et puissance moyenne en watts</span></li>
-        <li><b>1RM</b><span>Sur plusieurs mouvements&nbsp;: le % précise vos charges</span></li>
+        <li><b>3RM</b><span>Back squat et strict press&nbsp;: votre 1RM en est estimé, le % précise vos charges</span></li>
         <li><b>METCON HYROX</b><span>Puis la simulation&nbsp;: des temps de référence, à battre au re-test</span></li>
       </ul>
 
@@ -323,12 +323,12 @@
             <input id="c-ski" type="range" min="190" max="360" step="1" value="238" data-ho-in="ski">
           </div>
           <div class="ho-range">
-            <label for="c-squat">Back squat 1RM</label><output data-ho-show="squat">110&nbsp;kg</output>
-            <input id="c-squat" type="range" min="40" max="250" step="2.5" value="110" data-ho-in="squat">
+            <label for="c-squat">Back squat 3RM</label><output data-ho-show="squat">100&nbsp;kg</output>
+            <input id="c-squat" type="range" min="35" max="225" step="2.5" value="100" data-ho-in="squat">
           </div>
           <div class="ho-range">
-            <label for="c-press">Strict press 1RM</label><output data-ho-show="press">55&nbsp;kg</output>
-            <input id="c-press" type="range" min="20" max="140" step="2.5" value="55" data-ho-in="press">
+            <label for="c-press">Strict press 3RM</label><output data-ho-show="press">50&nbsp;kg</output>
+            <input id="c-press" type="range" min="20" max="125" step="2.5" value="50" data-ho-in="press">
           </div>
         </form>
 
@@ -371,22 +371,25 @@
         <article class="ho-ex ho-ex--big" data-ho-card>
           <p class="ho-ex__k"><span class="ho-tag">FORCE</span>Semaine 1 · jour 2</p>
           <h3 class="ho-ex__t">LOWER + METCON HYROX</h3>
-          <p class="ho-ex__d">Test 1RM back squat.</p>
+          <p class="ho-ex__d">Test 3RM back squat&nbsp;: votre 1RM en est estimé.</p>
           <div class="ho-ex__cols">
             <div>
-              <p class="ho-ex__b">Warm up <small>2 sets</small></p>
+              <p class="ho-ex__b">Échauffement / mobilité <small>2 sets</small></p>
               <ul class="ho-ex__lines">
+                <li><span>Posture de l’enfant / sphinx&nbsp;: 5 × 5"</span></li>
                 <li><span>Hip CAR’s&nbsp;: 5 par côté</span></li>
                 <li><span>Jefferson curls&nbsp;: 5 reps lentes</span></li>
-                <li><span>Overhead plate squats&nbsp;: 5 reps, 4" de pause en bas</span></li>
+                <li><span>OH plate squats ou goblet squats KB/DB&nbsp;: 5 reps, 5" de pause en bas</span></li>
+                <li><span>Abduction des hanches (plate ou élastique)&nbsp;: 15 par côté</span></li>
               </ul>
-              <p class="ho-ex__b">Back squats <small>test 1RM</small></p>
+              <p class="ho-ex__b">Back squats <small>test 3RM</small></p>
               <ul class="ho-ex__lines">
                 <li><span>10 reps à vide</span></li>
-                <li><span>5 reps à 50&nbsp;%</span><span class="ho-pace"><b data-ho-out="sq50">55</b><small>kg</small></span></li>
+                <li><span>10 reps à 40–50&nbsp;%</span><span class="ho-pace"><b><span data-ho-out="sq40">45</span><i>–</i><span data-ho-out="sq50">55</span></b><small>kg</small></span></li>
+                <li><span>6 reps à 50–60&nbsp;%</span><span class="ho-pace"><b><span data-ho-out="sq50">55</span><i>–</i><span data-ho-out="sq60">67,5</span></b><small>kg</small></span></li>
                 <li><span>3 reps à 75&nbsp;%</span><span class="ho-pace"><b data-ho-out="sq75">82,5</b><small>kg</small></span></li>
-                <li><span>1 rep à 90&nbsp;%</span><span class="ho-pace"><b data-ho-out="sq90">100</b><small>kg</small></span></li>
-                <li><span>Puis 3 essais au maximum pour le 1RM</span></li>
+                <li><span>3 reps max&nbsp;: autour de 90&nbsp;% du 1RM</span><span class="ho-pace"><b data-ho-out="sq90">100</b><small>kg</small></span></li>
+                <li><span>Retest si besoin, plus ou moins lourd</span></li>
               </ul>
               <p class="ho-ex__b">Plyo <small>4 sets · R = 1'30"</small></p>
               <ul class="ho-ex__lines">
@@ -394,13 +397,13 @@
               </ul>
             </div>
             <div>
-              <p class="ho-ex__b">Romanian deadlifts (7/10&nbsp;cm) <small>R = 1'30"</small></p>
+              <p class="ho-ex__b">Romanian deadlifts <small>R = 1'30"</small></p>
               <ul class="ho-ex__lines">
                 <li><span>4 × 6 @RER2</span></li>
               </ul>
               <p class="ho-ex__b">HYROX conditioning <small>4 rounds, for time</small></p>
               <ul class="ho-ex__lines">
-                <li><span>20 cals EchoBike</span></li>
+                <li><span>15 / 20 cals EchoBike (femme / homme), ou Bike</span></li>
                 <li><span>20 m sled push @raceweight</span></li>
                 <li><span>20 m walking lunges @raceweight</span></li>
               </ul>
@@ -415,14 +418,20 @@
         <article class="ho-ex" data-ho-card>
           <p class="ho-ex__k"><span class="ho-tag">RUN</span>Semaine 1 · jour 1</p>
           <h3 class="ho-ex__t">Test 1 200 m + endurance fondamentale</h3>
-          <p class="ho-ex__d">Avec le test 3 600 m du jour 5, il détermine votre vitesse critique&nbsp;: la base de toutes vos allures de course.</p>
+          <p class="ho-ex__d">Durée ≈ 35'. Avec le test 3 600 m du jour 5, il détermine votre vitesse critique&nbsp;: la base de toutes vos allures de course.</p>
+          <p class="ho-ex__b">Échauffement</p>
+          <ul class="ho-ex__lines">
+            <li><span>15' EF (capacité à parler aisément)</span></li>
+            <li><span>3 × 15" / 45"&nbsp;: accélérations progressives / récupération</span></li>
+            <li><span>2' EF</span></li>
+          </ul>
           <p class="ho-ex__b">Test 1 200 m</p>
           <ul class="ho-ex__lines">
-            <li><span>Au mieux, sur piste ou parcours plat. Entrez ensuite votre chrono dans «&nbsp;Mes tests&nbsp;».</span></li>
+            <li><span>Effort max, sur piste ou parcours plat. Entrez ensuite votre chrono dans «&nbsp;Mes tests&nbsp;».</span></li>
           </ul>
-          <p class="ho-ex__b">Endurance fondamentale</p>
+          <p class="ho-ex__b">Retour au calme</p>
           <ul class="ho-ex__lines">
-            <li><span>Retour au calme en aisance respiratoire</span></li>
+            <li><span>10' EF (récupération)</span></li>
           </ul>
           <div class="ho-ex__res">
             <p>Vos résultats dans l’espace</p>
@@ -565,6 +574,6 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/legal.js?v=20261111" defer></script>
-<script src="assets/js/online-page.js?v=20261206" defer></script>
+<script src="assets/js/online-page.js?v=20261213" defer></script>
 </body>
 </html>

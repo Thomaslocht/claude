@@ -287,7 +287,7 @@ if ($m):
         <label class="on-field"><span>Test</span>
           <select name="test" required><?php foreach (on_prog_tests($prog) as $tid => $t): if (!$t['saisie']) continue; ?><option value="<?= h($tid) ?>"<?= ($old['test'] ?? '') === $tid ? ' selected' : '' ?>><?= h($t['nom']) ?></option><?php endforeach; ?></select>
         </label>
-        <label class="on-field"><span>Résultat</span><input type="text" name="valeur" value="<?= h($old['valeur'] ?? '') ?>" placeholder="3:40 ou 110" maxlength="12" required></label>
+        <label class="on-field"><span>Résultat</span><input type="text" name="valeur" value="<?= h($old['valeur'] ?? '') ?>" placeholder="3:40 ou 100" maxlength="12" required></label>
         <label class="on-field"><span>Date du test</span><input type="date" name="date" value="<?= h(($old['date'] ?? '') ?: $today) ?>" required></label>
       </div>
       <p class="on-help">Il s’applique aux séances à partir de sa date&nbsp;; les séances d’avant gardent l’ancien résultat (historique conservé).</p>

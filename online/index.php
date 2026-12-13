@@ -537,14 +537,14 @@ else:
       <div class="on-form__row">
         <label class="on-field">
           <span>Résultat</span>
-          <input type="text" name="valeur" value="<?= h($_POST['valeur'] ?? '') ?>" placeholder="4:24 ou 110" inputmode="text" maxlength="12" required>
+          <input type="text" name="valeur" value="<?= h($_POST['valeur'] ?? '') ?>" placeholder="4:24 ou 100" inputmode="text" maxlength="12" required>
         </label>
         <label class="on-field">
           <span>Date du test</span>
           <input type="date" name="date" value="<?= h(on_valid_date($_POST['date'] ?? '') ?: $today) ?>" max="<?= $today ?>" required>
         </label>
       </div>
-      <p class="on-help">Temps en min:s (4:24) ou h:min:s (1:02:15) ; 1RM en kg (110 ou 82,5). Le résultat sert tout de suite au calcul de vos cibles.</p>
+      <p class="on-help">Temps en min:s (4:24) ou h:min:s (1:02:15) ; charge en kg (100 ou 82,5), pour un 3RM la charge soulevée sur les 3 répétitions. Le résultat sert tout de suite au calcul de vos cibles.</p>
       <button class="on-btn on-btn--grad on-btn--block" type="submit">Enregistrer le résultat</button>
     </form>
   </section>

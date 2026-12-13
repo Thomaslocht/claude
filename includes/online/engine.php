@@ -23,7 +23,8 @@ const ON_VC_DOMAINES = [
 // Mesures :
 //   temps  : chrono sur une distance → allure (/km) ; avec "watts": true (RowErg, SkiErg), puissance moyenne
 //   chrono : chrono seul, sans distance (METCON HYROX, simulation) : une référence à battre au re-test
-//   charge : 1RM en kg → charges en %
+//   charge : 1RM en kg → charges en % ; avec "rm": 3 et "pct_1rm": 90, la charge saisie est un 3RM
+//            et le 1RM est estimé (3RM ÷ 0,90) : les % des séances s'appliquent à ce 1RM estimé
 //   reps   : nombre de répétitions
 //   vc     : vitesse critique, calculée à partir de deux tests « temps » (jamais saisie)
 function on_tests(): array
@@ -50,6 +51,11 @@ function on_tests(): array
         if ($mesure === 'vc' && isset($t['affiner']) && !is_array($t['affiner'])) {
             throw new RuntimeException("tests.json, « $id » : « affiner » doit être une liste de tests de course, par exemple [\"run_5000\"].");
         }
+        $rm = $t['rm'] ?? 1;
+        if ($mesure === 'charge' && $rm !== 1 && (!is_int($rm) || $rm < 2 || $rm > 10
+            || !is_numeric($t['pct_1rm'] ?? null) || $t['pct_1rm'] < 50 || $t['pct_1rm'] >= 100)) {
+            throw new RuntimeException("tests.json, « $id » : « rm » (répétitions du test, de 2 à 10) va avec « pct_1rm », la part du 1RM qu’il représente (par exemple \"rm\": 3, \"pct_1rm\": 90).");
+        }
         $list[$id] = [
             'id' => $id,
             'nom' => (string) ($t['nom'] ?? $id),
@@ -62,6 +68,8 @@ function on_tests(): array
             'allure' => (float) ($t['allure'] ?? ($mesure === 'vc' ? 1000 : 0)),
             'unite' => (string) ($t['unite'] ?? ($mesure === 'charge' ? 'kg' : ($mesure === 'reps' ? 'reps' : ''))),
             'arrondi' => (float) ($t['arrondi'] ?? 2.5),
+            'rm' => $mesure === 'charge' ? (int) $rm : 1,
+            'pct_1rm' => $mesure === 'charge' && $rm !== 1 ? (float) $t['pct_1rm'] : 100.0,
             'depuis' => array_values((array) ($t['depuis'] ?? [])),
             'affiner' => array_values((array) ($t['affiner'] ?? [])),
             'note' => (string) ($t['note'] ?? ''),
@@ -98,6 +106,12 @@ function on_read_json(string $path): array
 function on_is_pace(array $test): bool
 {
     return $test['mesure'] === 'vc' || ($test['mesure'] === 'temps' && !$test['watts']);
+}
+
+// 1RM de référence d'un test de charge : la charge saisie, ou le 1RM estimé depuis un 3RM (charge ÷ 0,90)
+function on_1rm(array $test, float $value): float
+{
+    return $test['rm'] > 1 ? $value / ($test['pct_1rm'] / 100) : $value;
 }
 
 function on_is_time(array $test): bool
@@ -156,7 +170,9 @@ function on_value_hint(array $test): string
 {
     return match ($test['mesure']) {
         'reps' => 'Indiquez un nombre de répétitions.',
-        'charge' => 'Indiquez la charge en kg, par exemple 110 ou 82,5.',
+        'charge' => $test['rm'] > 1
+            ? 'Indiquez la charge soulevée sur vos ' . $test['rm'] . ' répétitions, en kg, par exemple 100 ou 82,5.'
+            : 'Indiquez la charge en kg, par exemple 110 ou 82,5.',
         default => 'Indiquez le temps au format min:s, par exemple 3:40 (ou 1:02:15).',
     };
 }
@@ -273,7 +289,7 @@ function on_vc_time_limit(float $vc, float $dprime, float $speed): ?float
 //   { "ref": "run_vc", "type": "domaine", "value": "modere" }   → allures du domaine modéré (élevé, sévère)
 //   { "ref": "run_vc", "type": "percent", "value": 120 }        → 120 % du temps au km (plus lent)
 //   { "ref": "row_1000", "type": "power", "value": 80 }         → 80 % des watts moyens du 1K
-//   { "ref": "back_squat_1rm", "type": "percent", "value": 75 } → 75 % du 1RM, arrondi à 2,5 kg
+//   { "ref": "back_squat_1rm", "type": "percent", "value": 75 } → 75 % du 1RM (estimé si le test est un 3RM), arrondi à 2,5 kg
 //   "value": [a, b] → fourchette ; "distance": 800 → ajoute le temps de la répétition.
 // Les charges écrites « femme / homme » (@8/12.5) restent dans le texte de la séance.
 // Renvoie ['valeurs' => [['', '4:31'], …], 'unite' => '/km', 'extra' => '3:20 le 800 m']
@@ -301,7 +317,7 @@ function on_target(array $int, array $test, float $testValue): array
     $out = [];
     $reps = [];
     $timeLike = on_is_time($test) || $test['mesure'] === 'vc';
-    $base = $timeLike ? ($test['mesure'] === 'chrono' ? $v : on_pace($test, $v)) : $v;
+    $base = $timeLike ? ($test['mesure'] === 'chrono' ? $v : on_pace($test, $v)) : ($test['mesure'] === 'charge' ? on_1rm($test, $v) : $v);
     foreach ((array) $int['value'] as $x) {
         $x = (float) $x;
         $t = match ($int['type']) {
