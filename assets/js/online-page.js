@@ -103,7 +103,9 @@
       out[`sq${p}`] = [step(sq * p / 100, 2.5), 'kg'];
       out[`pr${p}`] = [step(pr * p / 100, 2.5), 'kg'];
     }
-    out.pp60 = [step(pr * .6, 2.5), 'kg'];
+    // Push press : charge du strict press @60 %, + 15 à 20 % → 69 à 72 % du 1RM strict press
+    out.pp69 = [step(pr * .69, 2.5), 'kg'];
+    out.pp72 = [step(pr * .72, 2.5), 'kg'];
     return out;
   };
   let current = compute();
@@ -192,7 +194,7 @@
     {
       d: 'M', tag: 'FORCE', t: 'LOWER + METCON HYROX', desc: 'Test 3RM back squat&nbsp;: votre 1RM en est estimé.',
       blocs: [
-        ['Échauffement / mobilité', '2 sets', [['Posture de l’enfant / sphinx&nbsp;: 5 × 5"'], ['Hip CAR’s&nbsp;: 5 par côté'], ['Jefferson curls&nbsp;: 5 reps lentes'], ['OH plate squats ou goblet squats KB/DB&nbsp;: 5 reps, 5" de pause en bas'], ['Abduction des hanches (plate ou élastique)&nbsp;: 15 par côté']]],
+        ['Échauffement / mobilité', '2 sets', [['Posture de l’enfant / cobra&nbsp;: 5 × 5"'], ['Hip CAR’s&nbsp;: 5 par côté'], ['Jefferson curls&nbsp;: 5 reps lentes'], ['OH plate squats ou goblet squats KB/DB&nbsp;: 5 reps, 5" de pause en bas'], ['Abduction des hanches (plate ou élastique)&nbsp;: 15 par côté']]],
         ['Back squats', 'test 3RM', [['10 reps à vide'], ['10 reps à 40–50&nbsp;%', RANGE('sq40', 'sq50', 'kg')], ['6 reps à 50–60&nbsp;%', RANGE('sq50', 'sq60', 'kg')], ['3 reps à 75&nbsp;%', OUT('sq75', 'kg')], ['3 reps max&nbsp;: autour de 90&nbsp;% du 1RM', OUT('sq90', 'kg')], ['Retest si besoin, plus ou moins lourd'], [RPE_3RM]]],
         ['Plyo', '4 sets · R = 1\'30"', [['3 duo DB squat jumps @8/12,5 > 3 horizontal jumps, intention maximale, au poids du corps']]],
         ['Romanian deadlifts', 'R = 1\'30"', [['4 × 6 @RER2']]],
@@ -205,9 +207,9 @@
       d: 'M', tag: 'ERG', t: 'Test 1K SKI + 1K ROW', desc: 'Commencez par le SkiErg. Ergomètre réglé sur la distance et en watts, pour le chrono final et la puissance moyenne.',
       blocs: [
         ['Protocole avant chaque test', '', [["2' easy · 1' à l’allure cible · 2' easy"], ["1' à 120&nbsp;% de l’allure cible · 1' easy · 2' de récupération"]]],
-        ['Test 1K SkiErg', '', [['1 000 m au mieux']]],
+        ['Test 1K SkiErg', '', [['1 000 m effort max']]],
         ['Récupération', '', [["20', passive ou vélo à basse intensité"]]],
-        ['Test 1K RowErg', '', [['Même protocole, puis 1 000 m au mieux']]]
+        ['Test 1K RowErg', '', [['Même protocole, puis 1 000 m effort max']]]
       ],
       res: [['1K SkiErg · <span data-ho-show="ski"></span>', OUT('ski_w', 'W')], ['1K RowErg · <span data-ho-show="row"></span>', OUT('row_w', 'W')]]
     },
@@ -220,10 +222,10 @@
     {
       d: 'S', tag: 'FORCE', t: 'UPPER + METCON HYROX', desc: 'Test 3RM strict press&nbsp;: votre 1RM en est estimé.',
       blocs: [
-        ['Échauffement / mobilité', '', [['5 postures de l’enfant / sphinx'], ['10 rotations externes d’épaules'], ['10 Y raises'], ['10 scapular push ups / pull ups'], ['Superman + hollow&nbsp;: 20" / 20"']]],
+        ['Échauffement / mobilité', '', [['5 postures de l’enfant / cobra'], ['10 rotations externes d’épaules'], ['10 Y raises'], ['10 scapular push ups / pull ups'], ['Superman + hollow&nbsp;: 20" / 20"']]],
         ['Strict press', 'test 3RM', [['10 reps à vide'], ['6 reps à 40–50&nbsp;%', RANGE('pr40', 'pr50', 'kg')], ['6 reps à 50–60&nbsp;%', RANGE('pr50', 'pr60', 'kg')], ['3 reps à 75&nbsp;%', OUT('pr75', 'kg')], ['3 reps max&nbsp;: autour de 90&nbsp;% du 1RM', OUT('pr90', 'kg')], ['Retest si besoin, mêmes consignes que pour le back squat']]],
-        ['Pull ups', '', [['1 × AMRAP, jusqu’à l’échec (avec élastique si besoin, pour au moins 6 reps)'], ['Puis 5 sets&nbsp;: AMRAP / 2 reps, départ toutes les 1\'30"']]],
-        ['HYROX conditioning 1', '3 sets · R = 90"', [['5 push presses @60&nbsp;%', OUT('pp60', 'kg')], ['15 wall ball shots @9/12'], ['30" wall ball overhead hold']]],
+        ['Pull ups', '', [['1 × AMRAP&nbsp;: le maximum de reps, jusqu’à l’échec (avec élastique si besoin, pour au moins 6 reps)'], ['Puis 5 sets, départ toutes les 1\'30"&nbsp;: la moitié des reps de la première série'], ['Exemple&nbsp;: 10 reps à la première série → 5 × 5 reps']]],
+        ['HYROX conditioning 1', '3 sets · R = 90"', [['6 push presses @60&nbsp;%, + 15 à 20&nbsp;% (push press)', RANGE('pp69', 'pp72', 'kg')], ['12 wall ball shots @9/12'], ['30" wall ball overhead hold']]],
         ['Repos', '', [["2'"]]],
         ['HYROX conditioning 2', "EMOM 16' · 8 tours", [['Minute 1 · Wall balls&nbsp;: atteindre 15 à 20 reps @raceweight'], ['Minute 2 · Cals RowErg ou SkiErg&nbsp;: atteindre X cals'], ['Objectif&nbsp;: 40" d’effort / 20" de repos dans chaque minute'], ['Être régulier sur le nombre de reps et de calories à chaque tour']]]
       ],

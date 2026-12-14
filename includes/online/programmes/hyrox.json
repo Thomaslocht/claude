@@ -43,8 +43,9 @@
     { "terme": "RPE", "definition": "ressenti de l’effort, de 1 (très facile) à 10 (maximal)" },
     { "terme": "UBK", "definition": "unbroken : sans lâcher" },
     { "terme": "EMOM", "definition": "un départ chaque minute, le reste de la minute en récupération" },
-    { "terme": "AMRAP", "definition": "le plus de répétitions possible" },
+    { "terme": "AMRAP", "definition": "le maximum de répétitions possible" },
     { "terme": "For time", "definition": "le plus vite possible" },
+    { "terme": "push press", "definition": "charge du strict press majorée de 15 à 20 % : @60 % → 69 à 72 % de votre 1RM strict press" },
     { "terme": "R =", "definition": "temps de récupération" },
     { "terme": ">", "definition": "enchaîné sans pause" },
     { "terme": "KB", "definition": "kettlebell" },
@@ -73,7 +74,7 @@
             {
               "titre": "Échauffement / mobilité", "note": "2 sets",
               "lignes": [
-                "Posture de l’enfant / sphinx : 5 × 5\"",
+                "Posture de l’enfant / cobra : 5 × 5\"",
                 "Hip CAR’s : 5 par côté",
                 "Jefferson curls : 5 reps lentes",
                 "Overhead (OH) plate squats ou goblet squats KB/DB : 5 reps, 5\" de pause en bas du mouvement",
@@ -124,9 +125,9 @@
               "titre": "Protocole avant chaque test",
               "lignes": [ "2' easy", "1' à l’allure cible", "2' easy", "1' à 120 % de l’allure cible", "1' easy", "2' de récupération" ]
             },
-            { "titre": "Test 1K SkiErg", "texte": "1 000 m au mieux" },
+            { "titre": "Test 1K SkiErg", "texte": "1 000 m effort max" },
             { "titre": "Récupération", "texte": "20', passive ou vélo à basse intensité" },
-            { "titre": "Test 1K RowErg", "texte": "Même protocole, puis 1 000 m au mieux" }
+            { "titre": "Test 1K RowErg", "texte": "Même protocole, puis 1 000 m effort max" }
           ]
         },
         {
@@ -148,7 +149,7 @@
             {
               "titre": "Échauffement / mobilité",
               "lignes": [
-                "5 postures de l’enfant / sphinx",
+                "5 postures de l’enfant / cobra",
                 "10 rotations externes d’épaules",
                 "10 Y raises",
                 "10 scapular push ups / pull ups",
@@ -170,15 +171,16 @@
             {
               "titre": "Pull ups",
               "lignes": [
-                "1 × AMRAP, jusqu’à l’échec (avec élastique si besoin, pour au moins 6 reps)",
-                "Puis 5 sets : AMRAP / 2 reps, départ toutes les 1'30\""
+                "1 × AMRAP : le maximum de reps, jusqu’à l’échec (avec élastique si besoin, pour au moins 6 reps)",
+                "Puis 5 sets, départ toutes les 1'30\" : la moitié des reps de la première série",
+                "Exemple : 10 reps à la première série → 5 × 5 reps, départ toutes les 1'30\""
               ]
             },
             {
               "titre": "HYROX conditioning 1", "note": "3 sets · R = 90\"",
               "lignes": [
-                { "texte": "5 push presses @60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 60 } },
-                "15 wall ball shots @9/12",
+                { "texte": "6 push presses @60 %, + 15 à 20 % (push press)", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [69, 72] } },
+                "12 wall ball shots @9/12",
                 "30\" wall ball overhead hold"
               ]
             },
@@ -238,9 +240,19 @@
           "id": "s2-force-lower", "jour": 2, "type": "force", "titre": "LOWER + METCON HYROX",
           "blocs": [
             {
+              "titre": "Échauffement / mobilité", "note": "2 sets · comme la semaine 1",
+              "lignes": [
+                "Posture de l’enfant / cobra : 5 × 5\"",
+                "Hip CAR’s : 5 par côté",
+                "Jefferson curls : 5 reps lentes",
+                "Overhead (OH) plate squats ou goblet squats KB/DB : 5 reps, 5\" de pause en bas du mouvement",
+                "Abduction des hanches (plate ou élastique) : 15 par côté"
+              ]
+            },
+            {
               "titre": "Back squats · méthode Wendler", "note": "3 × 5 progressif",
               "lignes": [
-                { "texte": "Échauffement : 10 reps à vide" },
+                { "texte": "Montée en charge : 10 reps à vide" },
                 { "texte": "5 reps à 50 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 50 } },
                 { "texte": "5 reps à 60–65 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": [60, 65] } },
                 { "texte": "Série 1 · 5 reps à 75 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 75 } },
@@ -274,7 +286,7 @@
           "id": "s2-erg", "jour": 3, "type": "erg", "titre": "Intervalles ergomètres",
           "description": "@race pace solo : votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 7 à 10\". @race pace duo : cette allure − 2 à 5\" (plus rapide). Vos allures sont calculées ci-dessous, d’après vos tests 1K SkiErg et 1K RowErg.",
           "blocs": [
-            { "titre": "Échauffement", "texte": "5' RowErg ou SkiErg : 3' + 2' (15\" / 45\"), technique, fréquence basse" },
+            { "titre": "Échauffement", "texte": "5' SkiErg ou RowErg au choix : 3' easy (environ 60 % de l’allure du test 1K), focus technique et basse fréquence, puis 2 × 15\" accélération / 45\" easy" },
             {
               "titre": "SkiErg",
               "lignes": [
@@ -311,9 +323,19 @@
           "id": "s2-force-upper", "jour": 6, "type": "force", "titre": "UPPER + METCON HYROX",
           "blocs": [
             {
+              "titre": "Échauffement / mobilité", "note": "comme la semaine 1",
+              "lignes": [
+                "5 postures de l’enfant / cobra",
+                "10 rotations externes d’épaules",
+                "10 Y raises",
+                "10 scapular push ups / pull ups",
+                "Superman + hollow : 20\" / 20\""
+              ]
+            },
+            {
               "titre": "Strict press · méthode Wendler", "note": "3 × 5 progressif",
               "lignes": [
-                { "texte": "Échauffement : 10 reps à vide" },
+                { "texte": "Montée en charge : 10 reps à vide" },
                 { "texte": "5 reps à 50 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 50 } },
                 { "texte": "5 reps à 60–65 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [60, 65] } },
                 { "texte": "Série 1 · 5 reps à 75 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 75 } },
@@ -324,16 +346,17 @@
             {
               "titre": "Pull ups",
               "lignes": [
-                "1 × AMRAP, jusqu’à l’échec (avec élastique si besoin, pour au moins 6 reps)",
-                "Puis 6 sets : AMRAP / 2 reps, départ toutes les 1'30\""
+                "1 × AMRAP : le maximum de reps, jusqu’à l’échec (avec élastique si besoin, pour au moins 6 reps)",
+                "Puis 6 sets, départ toutes les 1'30\" : la moitié des reps de la première série",
+                "Exemple : 10 reps à la première série → 6 × 5 reps, départ toutes les 1'30\""
               ]
             },
             {
               "titre": "HYROX conditioning 1", "note": "3 sets · R = 90\"",
               "lignes": [
-                { "texte": "8 (+2) push presses @60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 60 } },
-                "16 (+4) wall ball shots @9/12",
-                "40\" (+10\") wall ball overhead hold"
+                { "texte": "8 push presses @60 %, + 15 à 20 % (push press)", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [69, 72] } },
+                "16 wall ball shots @9/12",
+                "40\" wall ball overhead hold"
               ]
             },
             {
@@ -383,7 +406,7 @@
             {
               "titre": "3 × 600 m", "note": "R = 1'30\"",
               "lignes": [
-                { "texte": "110 % de la VC, voire plus", "intensite": { "ref": "run_vc", "type": "speed", "value": 110, "distance": 600 } }
+                { "texte": "110 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 110, "distance": 600 } }
               ]
             },
             { "titre": "Retour au calme", "texte": "10' cool down", "intensite": { "ref": "run_vc", "type": "domaine", "value": "modere" } }
@@ -393,9 +416,19 @@
           "id": "s3-force-lower", "jour": 2, "type": "force", "titre": "LOWER + METCON HYROX",
           "blocs": [
             {
+              "titre": "Échauffement / mobilité", "note": "2 sets · comme la semaine 1",
+              "lignes": [
+                "Posture de l’enfant / cobra : 5 × 5\"",
+                "Hip CAR’s : 5 par côté",
+                "Jefferson curls : 5 reps lentes",
+                "Overhead (OH) plate squats ou goblet squats KB/DB : 5 reps, 5\" de pause en bas du mouvement",
+                "Abduction des hanches (plate ou élastique) : 15 par côté"
+              ]
+            },
+            {
               "titre": "Back squats · méthode Wendler", "note": "3 × 3 progressif",
               "lignes": [
-                { "texte": "Échauffement comme la semaine 2 : 10 reps à vide" },
+                { "texte": "Montée en charge : 10 reps à vide" },
                 { "texte": "5 reps à 50 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 50 } },
                 { "texte": "5 reps à 60–65 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": [60, 65] } },
                 { "texte": "Série 1 · 3 reps à 80 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 80 } },
@@ -430,7 +463,7 @@
           "id": "s3-erg", "jour": 3, "type": "erg", "titre": "Intervalles ergomètres",
           "description": "@race pace solo : votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 7 à 10\". @race pace duo : cette allure − 2 à 5\" (plus rapide). Vos allures sont calculées ci-dessous, d’après vos tests 1K SkiErg et 1K RowErg.",
           "blocs": [
-            { "titre": "Échauffement", "texte": "5' RowErg ou SkiErg : 3' focus technique, easy, fréquence inférieure à 25/min, puis 2 × 15\" / 45\" (sprint / récupération)" },
+            { "titre": "Échauffement", "texte": "5' SkiErg ou RowErg au choix : 3' easy (environ 60 % de l’allure du test 1K), focus technique et basse fréquence, puis 2 × 15\" accélération / 45\" easy" },
             {
               "titre": "SkiErg",
               "lignes": [
@@ -467,9 +500,19 @@
           "id": "s3-force-upper", "jour": 6, "type": "force", "titre": "UPPER + METCON HYROX",
           "blocs": [
             {
+              "titre": "Échauffement / mobilité", "note": "comme la semaine 1",
+              "lignes": [
+                "5 postures de l’enfant / cobra",
+                "10 rotations externes d’épaules",
+                "10 Y raises",
+                "10 scapular push ups / pull ups",
+                "Superman + hollow : 20\" / 20\""
+              ]
+            },
+            {
               "titre": "Strict press · méthode Wendler", "note": "3 × 3 progressif",
               "lignes": [
-                { "texte": "Échauffement comme la semaine 2 : 10 reps à vide" },
+                { "texte": "Montée en charge : 10 reps à vide" },
                 { "texte": "5 reps à 50 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 50 } },
                 { "texte": "5 reps à 60–65 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [60, 65] } },
                 { "texte": "Série 1 · 3 reps à 80 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 80 } },
@@ -484,14 +527,14 @@
             {
               "titre": "HYROX conditioning 1", "note": "3 sets · R = 90\"",
               "lignes": [
-                { "texte": "10 (+2) push presses @60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 60 } },
-                "20 (+4) wall ball shots @9/12",
-                "30\" wall ball overhead hold, avec 3 kg de plus qu’en semaine 2"
+                { "texte": "10 push presses @60 %, + 15 à 20 % (push press)", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [69, 72] } },
+                "20 wall ball shots @9/12",
+                "40\" wall ball overhead hold, avec 3 kg de plus qu’en semaine 2"
               ]
             },
             {
               "titre": "HYROX conditioning 2", "note": "For time · 18-15-12-9-6",
-              "lignes": [ "Cals RowErg ou SkiErg", "Burpees", "Wall balls" ]
+              "lignes": [ "Cals RowErg ou SkiErg", "Burpees", "Wall balls @raceweight" ]
             }
           ]
         }
@@ -536,9 +579,19 @@
           "id": "s4-force-lower", "jour": 2, "type": "force", "titre": "LOWER + METCON HYROX",
           "blocs": [
             {
+              "titre": "Échauffement / mobilité", "note": "2 sets · comme la semaine 1",
+              "lignes": [
+                "Posture de l’enfant / cobra : 5 × 5\"",
+                "Hip CAR’s : 5 par côté",
+                "Jefferson curls : 5 reps lentes",
+                "Overhead (OH) plate squats ou goblet squats KB/DB : 5 reps, 5\" de pause en bas du mouvement",
+                "Abduction des hanches (plate ou élastique) : 15 par côté"
+              ]
+            },
+            {
               "titre": "Back squats · méthode Wendler", "note": "1 série de chaque",
               "lignes": [
-                { "texte": "Échauffement comme la semaine 2 : 10 reps à vide" },
+                { "texte": "Montée en charge : 10 reps à vide" },
                 { "texte": "5 reps à 50 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 50 } },
                 { "texte": "5 reps à 60–65 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": [60, 65] } },
                 { "texte": "5 reps à 75 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 75 } },
@@ -555,10 +608,10 @@
               ]
             },
             {
-              "titre": "HYROX conditioning", "note": "4 rounds, for time · R = 1' entre les rounds",
+              "titre": "HYROX conditioning", "note": "3 rounds, for time · R = 1' entre les rounds",
               "lignes": [
                 "15 / 20 cals EchoBike (femme / homme), ou Bike",
-                "20 m sled push @raceweight + 20 à 30 kg",
+                "20 m sled push @raceweight + 40 à 50 kg",
                 "20 m walking lunges @raceweight",
                 "15 / 20 cals EchoBike ou Bike",
                 "Objectif : être plus rapide à chaque tour sur l’enchaînement complet",
@@ -566,8 +619,8 @@
               ]
             },
             {
-              "titre": "Finish", "note": "For time · 4 tours",
-              "lignes": [ "200 m RowErg + 50 m farmer walk @raceweight" ]
+              "titre": "Finisher", "note": "For time · 4 tours",
+              "lignes": [ "200 m RowErg + 50 m farmer walk @poids supérieur au raceweight" ]
             }
           ]
         },
@@ -575,7 +628,7 @@
           "id": "s4-erg", "jour": 3, "type": "erg", "titre": "Intervalles ergomètres",
           "description": "@race pace solo : votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 7 à 10\". @race pace duo : cette allure − 2 à 5\" (plus rapide). Vos allures sont calculées ci-dessous, d’après vos tests 1K SkiErg et 1K RowErg.",
           "blocs": [
-            { "titre": "Échauffement", "note": "comme les semaines 2 et 3", "texte": "5' RowErg ou SkiErg : 3' focus technique, easy, fréquence inférieure à 25/min, puis 2 × 15\" / 45\" (sprint / récupération)" },
+            { "titre": "Échauffement", "texte": "5' SkiErg ou RowErg au choix : 3' easy (environ 60 % de l’allure du test 1K), focus technique et basse fréquence, puis 2 × 15\" accélération / 45\" easy" },
             {
               "titre": "SkiErg",
               "lignes": [
@@ -625,9 +678,19 @@
           "id": "s4-force-upper", "jour": 6, "type": "force", "titre": "UPPER + METCON HYROX",
           "blocs": [
             {
+              "titre": "Échauffement / mobilité", "note": "comme la semaine 1",
+              "lignes": [
+                "5 postures de l’enfant / cobra",
+                "10 rotations externes d’épaules",
+                "10 Y raises",
+                "10 scapular push ups / pull ups",
+                "Superman + hollow : 20\" / 20\""
+              ]
+            },
+            {
               "titre": "Strict press · méthode Wendler", "note": "1 série de chaque",
               "lignes": [
-                { "texte": "Échauffement comme la semaine 2 : 10 reps à vide" },
+                { "texte": "Montée en charge : 10 reps à vide" },
                 { "texte": "5 reps à 50 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 50 } },
                 { "texte": "5 reps à 60–65 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [60, 65] } },
                 { "texte": "5 reps à 75 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 75 } },
@@ -638,23 +701,23 @@
             {
               "titre": "Accessoires",
               "lignes": [
-                "Gorilla rows KB : 10 à 12 par côté (RIR 2), × 3",
+                "Gorilla rows KB : 10 à 12 répétitions par côté (RIR 2), × 3",
                 "EMOM 10' comme la semaine 3 : chaque minute, 3 à 5 pull ups + 6 à 10 push ups"
               ]
             },
             {
               "titre": "HYROX conditioning 1", "note": "3 sets · R = 1' maximum, moins qu’en semaine 3",
               "lignes": [
-                { "texte": "10 push presses @60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 60 } },
+                { "texte": "10 push presses @60 %, + 15 à 20 % (push press)", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [69, 72] } },
                 "20 wall ball shots @9/12",
-                "30\" wall ball overhead hold, même charge qu’en semaine 3"
+                "40\" wall ball overhead hold, même charge qu’en semaine 3"
               ]
             },
             {
-              "titre": "Circuit", "note": "3 à 4 rounds · R = 1'",
+              "titre": "HYROX conditioning 2", "note": "4 rounds · R = 1'",
               "lignes": [
                 "20 cals RowErg ou SkiErg",
-                "15 m sled pull, seulement avec les bras",
+                "15 m sled pull @70 % du raceweight, seulement avec les bras",
                 "10 burpee broad jumps (BBJ)"
               ]
             }
@@ -668,7 +731,7 @@
         {
           "id": "s5-run-a", "jour": 1, "type": "run", "titre": "Test 5 km",
           "blocs": [
-            { "titre": "Test 5 km", "texte": "Au mieux. Entrez ensuite votre chrono dans « Mes tests »." }
+            { "titre": "Test 5 km", "texte": "Effort max. Entrez ensuite votre chrono dans « Mes tests »." }
           ]
         },
         { "id": "s5-hyrox-long", "jour": 2, "type": "hyrox", "titre": "HYROX spécifique · format long" },

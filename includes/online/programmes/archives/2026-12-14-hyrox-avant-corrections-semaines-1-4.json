@@ -1,0 +1,717 @@
+{
+  "_aide": "Programme HYROX Online. Mode d’emploi : MODE-EMPLOI.md. « lexique » : termes expliqués sous chaque séance qui les emploie (abréviations en majuscules : casse exacte ; sinon sans tenir compte des majuscules). « jour » : 1 = date de début du membre, 7 = dernier jour de la semaine. Une séance sans « blocs » est annoncée, avec la mention « détail à venir ». Ne jamais changer l’« id » d’une séance déjà commencée par des membres.",
+  "nom": "HYROX Online — 8 semaines",
+  "structure": [
+    {
+      "titre": "Bloc 1", "semaines": [1, 4],
+      "seances": ["2 × RUN", "2 × FORCE (upper / lower) + METCONs HYROX courts", "1 × intervalles ergomètres"],
+      "tests": ["Avant la semaine 1, au club : test METCON HYROX (il établit votre niveau)", "Semaine 1 : semaine des tests (1 200 m, 3 600 m, 1K SKI et ROW, 3RM back squat et strict press)"]
+    },
+    {
+      "titre": "Bloc 2", "semaines": [5, 8],
+      "seances": ["2 × RUN", "2 × HYROX spécifique (formats longs et compromised runs)", "1 × FORCE fullbody + accessoires"],
+      "tests": ["Semaine 5 : test 5 km (il affine votre vitesse critique)", "Semaine 7 : simulation HYROX au club, à la place d’une séance HYROX spécifique"]
+    }
+  ],
+  "variantes": {
+    "run": {
+      "_aide": "Programme RUN seul (offre « PREPA HYROX - PROGRAMME 8 SEMAINES RUN ») : les séances « run » de ce fichier, avec ses propres blocs, thèmes et tests.",
+      "nom": "HYROX Online RUN — 8 semaines",
+      "types": ["run"],
+      "tests": ["run_1200", "run_3600", "run_5000", "run_vc"],
+      "infos": "",
+      "themes": ["Semaine des tests", "", "", "", "Test 5 km cette semaine", "", "", ""],
+      "structure": [
+        { "titre": "Bloc 1", "semaines": [1, 4], "seances": ["2 × RUN par semaine"], "tests": ["Semaine 1 : tests 1 200 m (jour 1) et 3 600 m (jour 5)"] },
+        { "titre": "Bloc 2", "semaines": [5, 8], "seances": ["2 × RUN par semaine"], "tests": ["Semaine 5 : test 5 km (il affine votre vitesse critique)"] }
+      ]
+    }
+  },
+  "infos": "Vous suivez aussi les cours collectifs du club ? Le programme s’articule avec eux : FORCE = cours Force · Erg intervals = cours Endurance · Spé HYROX = cours HYROX ou HYROX Simulation.",
+  "lexique": [
+    { "terme": "EF", "definition": "endurance fondamentale, sous le seuil 1 : 65 à 70 % de la VC" },
+    { "terme": "VC", "definition": "vitesse critique, calculée d’après vos tests 1 200 m et 3 600 m : la base de vos allures de course" },
+    { "terme": "S1", "definition": "seuil 1 : 82 % de la VC" },
+    { "terme": "S2", "definition": "seuil 2 : la VC" },
+    { "terme": "@race pace solo", "definition": "votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 7 à 10\" (exemple : test à 1:45 /500 m → 1:52–1:55)" },
+    { "terme": "@race pace duo", "definition": "votre allure moyenne au 500 m sur le test 1K de l’ergomètre, − 2 à 5\" (exemple : test à 1:45 /500 m → 1:40–1:43)" },
+    { "terme": "@raceweight", "definition": "poids de votre catégorie de course" },
+    { "terme": "3RM", "definition": "charge maximale sur 3 répétitions : votre 1RM en est estimé (3RM ÷ 0,90)" },
+    { "terme": "1RM", "definition": "charge maximale sur 1 répétition : la base des % de charge" },
+    { "terme": "@RER", "definition": "répétitions en réserve : @RER2 = vous pourriez en faire 2 de plus" },
+    { "terme": "RIR", "definition": "répétitions en réserve (reps in reserve) : RIR 2 = vous pourriez en faire 2 de plus" },
+    { "terme": "RPE", "definition": "ressenti de l’effort, de 1 (très facile) à 10 (maximal)" },
+    { "terme": "UBK", "definition": "unbroken : sans lâcher" },
+    { "terme": "EMOM", "definition": "un départ chaque minute, le reste de la minute en récupération" },
+    { "terme": "AMRAP", "definition": "le plus de répétitions possible" },
+    { "terme": "For time", "definition": "le plus vite possible" },
+    { "terme": "R =", "definition": "temps de récupération" },
+    { "terme": ">", "definition": "enchaîné sans pause" },
+    { "terme": "KB", "definition": "kettlebell" },
+    { "terme": "DB", "definition": "haltère (dumbbell)" }
+  ],
+  "semaines": [
+    {
+      "theme": "Semaine des tests",
+      "seances": [
+        {
+          "id": "s1-run-a", "jour": 1, "type": "run", "titre": "Test 1 200 m + endurance fondamentale",
+          "description": "Durée ≈ 35'. Avec le test 3 600 m de la semaine, il détermine votre vitesse critique : la base de toutes vos allures de course.",
+          "blocs": [
+            {
+              "titre": "Échauffement",
+              "lignes": [ "15' EF (capacité à parler aisément)", "3 × 15\" / 45\" : accélérations progressives / récupération", "2' EF" ]
+            },
+            { "titre": "Test 1 200 m", "texte": "Effort max, sur piste ou parcours plat. Entrez ensuite votre chrono dans « Mes tests »." },
+            { "titre": "Retour au calme", "texte": "10' EF (récupération)" }
+          ]
+        },
+        {
+          "id": "s1-force-lower", "jour": 2, "type": "force", "titre": "LOWER + METCON HYROX",
+          "description": "Test 3RM back squat. Entrez ensuite votre charge dans « Mes tests » : votre 1RM en est estimé.",
+          "blocs": [
+            {
+              "titre": "Échauffement / mobilité", "note": "2 sets",
+              "lignes": [
+                "Posture de l’enfant / sphinx : 5 × 5\"",
+                "Hip CAR’s : 5 par côté",
+                "Jefferson curls : 5 reps lentes",
+                "Overhead (OH) plate squats ou goblet squats KB/DB : 5 reps, 5\" de pause en bas du mouvement",
+                "Abduction des hanches (plate ou élastique) : 15 par côté"
+              ]
+            },
+            {
+              "titre": "Back squats (test 3RM)",
+              "lignes": [
+                { "texte": "10 reps à vide" },
+                { "texte": "10 reps à 40–50 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": [40, 50] } },
+                { "texte": "6 reps à 50–60 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": [50, 60] } },
+                { "texte": "3 reps à 75 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 75 } },
+                { "texte": "3 reps max : autour de 90 % du 1RM", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 90 } },
+                "Retest si besoin, plus ou moins lourd",
+                "Aucune idée de votre 1RM, même approximative ? RPE 7/10 maximum sur les séries de montée vers le 3RM : seules la série de test, voire celle du retest, montent autour de 9–10/10."
+              ]
+            },
+            {
+              "titre": "Plyo", "note": "4 sets · R = 1'30\"",
+              "lignes": [
+                "3 duo DB squat jumps @8/12,5 > 3 horizontal jumps, intention maximale, au poids du corps"
+              ]
+            },
+            {
+              "titre": "Romanian deadlifts", "note": "R = 1'30\"",
+              "lignes": [ "4 × 6 @RER2" ]
+            },
+            {
+              "titre": "HYROX conditioning", "note": "4 rounds, for time",
+              "lignes": [
+                "15 / 20 cals EchoBike (femme / homme), ou Bike si pas d’EchoBike disponible",
+                "20 m sled push @raceweight",
+                "20 m walking lunges @raceweight"
+              ]
+            },
+            {
+              "titre": "Access. 1 · Sandbag carries > dead hang", "note": "3 sets · R = 1'",
+              "lignes": [ "50 m UBK @poids max > dead hang, max time" ]
+            }
+          ]
+        },
+        {
+          "id": "s1-erg", "jour": 3, "type": "erg", "titre": "Test 1K SKI + 1K ROW",
+          "description": "Commencez par le SkiErg. Programmez l’ergomètre sur la distance, et l’unité de mesure en watts, pour avoir le chrono final et la puissance moyenne. Entrez ensuite vos chronos dans « Mes tests ».",
+          "blocs": [
+            {
+              "titre": "Protocole avant chaque test",
+              "lignes": [ "2' easy", "1' à l’allure cible", "2' easy", "1' à 120 % de l’allure cible", "1' easy", "2' de récupération" ]
+            },
+            { "titre": "Test 1K SkiErg", "texte": "1 000 m au mieux" },
+            { "titre": "Récupération", "texte": "20', passive ou vélo à basse intensité" },
+            { "titre": "Test 1K RowErg", "texte": "Même protocole, puis 1 000 m au mieux" }
+          ]
+        },
+        {
+          "id": "s1-run-b", "jour": 5, "type": "run", "titre": "Test 3 600 m + endurance fondamentale",
+          "description": "Même protocole que le test 1 200 m du jour 1. Avec lui, il détermine votre vitesse critique.",
+          "blocs": [
+            {
+              "titre": "Échauffement",
+              "lignes": [ "15' EF (capacité à parler aisément)", "3 × 15\" / 45\" : accélérations progressives / récupération", "2' EF" ]
+            },
+            { "titre": "Test 3 600 m", "texte": "Effort max, sur piste ou parcours plat. Entrez ensuite votre chrono dans « Mes tests »." },
+            { "titre": "Retour au calme", "texte": "10' EF (récupération)" }
+          ]
+        },
+        {
+          "id": "s1-force-upper", "jour": 6, "type": "force", "titre": "UPPER + METCON HYROX",
+          "description": "Test 3RM strict press. Entrez ensuite votre charge dans « Mes tests » : votre 1RM en est estimé.",
+          "blocs": [
+            {
+              "titre": "Échauffement / mobilité",
+              "lignes": [
+                "5 postures de l’enfant / sphinx",
+                "10 rotations externes d’épaules",
+                "10 Y raises",
+                "10 scapular push ups / pull ups",
+                "Superman + hollow : 20\" / 20\""
+              ]
+            },
+            {
+              "titre": "Strict press (test 3RM)",
+              "lignes": [
+                { "texte": "10 reps à vide" },
+                { "texte": "6 reps à 40–50 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [40, 50] } },
+                { "texte": "6 reps à 50–60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [50, 60] } },
+                { "texte": "3 reps à 75 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 75 } },
+                { "texte": "3 reps max : autour de 90 % du 1RM", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 90 } },
+                "Retest si besoin, plus ou moins lourd",
+                "Mêmes consignes que pour le back squat : sans idée de votre 1RM, RPE 7/10 maximum sur les séries de montée vers le 3RM ; seules la série de test, voire celle du retest, montent autour de 9–10/10."
+              ]
+            },
+            {
+              "titre": "Pull ups",
+              "lignes": [
+                "1 × AMRAP, jusqu’à l’échec (avec élastique si besoin, pour au moins 6 reps)",
+                "Puis 5 sets : AMRAP / 2 reps, départ toutes les 1'30\""
+              ]
+            },
+            {
+              "titre": "HYROX conditioning 1", "note": "3 sets · R = 90\"",
+              "lignes": [
+                { "texte": "5 push presses @60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 60 } },
+                "15 wall ball shots @9/12",
+                "30\" wall ball overhead hold"
+              ]
+            },
+            { "titre": "Repos", "texte": "2'" },
+            {
+              "titre": "HYROX conditioning 2", "note": "EMOM 16' · 8 tours",
+              "lignes": [
+                "Minute 1 · Wall balls : atteindre 15 à 20 reps @raceweight",
+                "Minute 2 · Cals RowErg ou SkiErg : atteindre X cals",
+                "Objectif : 40\" d’effort / 20\" de repos dans chaque minute",
+                "Être régulier sur le nombre de reps et de calories à chaque tour"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "",
+      "seances": [
+        {
+          "id": "s2-run-a", "jour": 1, "type": "run", "titre": "6 × 800 m",
+          "blocs": [
+            {
+              "titre": "Warm up",
+              "lignes": [
+                "Déroulé plantaire : 50 m",
+                "Hip CAR’s : 5 / 5",
+                "Shoulder CAR’s : 10, en 5 / 5",
+                "Squats « pointe de pieds » : 10",
+                "Montées de genoux : 50 m",
+                "Talons-fesses : 50 m",
+                "Pliométrie basse, pogo jumps : 20 à 30"
+              ]
+            },
+            {
+              "titre": "Échauffement",
+              "lignes": [
+                { "texte": "15' EF", "intensite": { "ref": "run_vc", "type": "speed", "value": [65, 70] } },
+                { "texte": "5' au seuil 1 (S1)", "intensite": { "ref": "run_vc", "type": "speed", "value": 82 } },
+                { "texte": "2' EF", "intensite": { "ref": "run_vc", "type": "speed", "value": [65, 70] } }
+              ]
+            },
+            {
+              "titre": "6 × 800 m", "note": "Progressif · R = 1'30\"",
+              "lignes": [
+                { "texte": "1er 800 m · 95 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 95, "distance": 800 } },
+                { "texte": "2e · 100 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 100, "distance": 800 } },
+                { "texte": "3e · 105 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 105, "distance": 800 } },
+                { "texte": "4e, 5e et 6e · 110 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 110, "distance": 800 } }
+              ]
+            },
+            { "titre": "Retour au calme", "texte": "10' cool down", "intensite": { "ref": "run_vc", "type": "domaine", "value": "modere" } }
+          ]
+        },
+        {
+          "id": "s2-force-lower", "jour": 2, "type": "force", "titre": "LOWER + METCON HYROX",
+          "blocs": [
+            {
+              "titre": "Back squats · méthode Wendler", "note": "3 × 5 progressif",
+              "lignes": [
+                { "texte": "Échauffement : 10 reps à vide" },
+                { "texte": "5 reps à 50 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 50 } },
+                { "texte": "5 reps à 60–65 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": [60, 65] } },
+                { "texte": "Série 1 · 5 reps à 75 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 75 } },
+                { "texte": "Série 2 · 5 reps à 80 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 80 } },
+                { "texte": "Série 3 · 5 reps à 85 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 85 } }
+              ]
+            },
+            {
+              "titre": "Force / puissance",
+              "lignes": [
+                "Traditional deadlift ou rack pull (RIR 3) + box jumps : 3 + 6, × 3",
+                "Romanian deadlift unilatéral BB/DB (light) : 8 / 8, × 3"
+              ]
+            },
+            {
+              "titre": "HYROX conditioning", "note": "4 rounds, for time · R = 1' entre les rounds",
+              "lignes": [
+                "15 / 20 cals EchoBike (femme / homme), ou Bike",
+                "20 m sled push @raceweight",
+                "20 m walking lunges @raceweight",
+                "15 / 20 cals EchoBike ou Bike"
+              ]
+            },
+            {
+              "titre": "Access. 1 · Sandbag carries > farmer carry hold", "note": "3 sets · R = 1'",
+              "lignes": [ "50 m UBK @poids max > farmer carry hold @raceweight, max time" ]
+            }
+          ]
+        },
+        {
+          "id": "s2-erg", "jour": 3, "type": "erg", "titre": "Intervalles ergomètres",
+          "description": "@race pace solo : votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 7 à 10\". @race pace duo : cette allure − 2 à 5\" (plus rapide). Vos allures sont calculées ci-dessous, d’après vos tests 1K SkiErg et 1K RowErg.",
+          "blocs": [
+            { "titre": "Échauffement", "texte": "5' RowErg ou SkiErg : 3' + 2' (15\" / 45\"), technique, fréquence basse" },
+            {
+              "titre": "SkiErg",
+              "lignes": [
+                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "ski_1000", "type": "offset", "value": [7, 10], "distance": 600 } },
+                { "texte": "2 × 400 m @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "ski_1000", "type": "offset", "value": [-3, 0], "distance": 400 } },
+                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "ski_1000", "type": "offset", "value": [-5, -2], "distance": 200 } }
+              ]
+            },
+            {
+              "titre": "RowErg",
+              "lignes": [
+                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "row_1000", "type": "offset", "value": [7, 10], "distance": 600 } },
+                { "texte": "2 × 400 m @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "row_1000", "type": "offset", "value": [-3, 0], "distance": 400 } },
+                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "row_1000", "type": "offset", "value": [-5, -2], "distance": 200 } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s2-run-b", "jour": 5, "type": "run", "titre": "Endurance fondamentale · 1 h",
+          "description": "1 h en endurance, de 65 % vers 75 % de la vitesse critique.",
+          "blocs": [
+            {
+              "titre": "1 h progressive",
+              "lignes": [
+                { "texte": "20' endurance de base · 65 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 65 } },
+                { "texte": "20' endurance · 70 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 70 } },
+                { "texte": "20' endurance active · 75 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 75 } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s2-force-upper", "jour": 6, "type": "force", "titre": "UPPER + METCON HYROX",
+          "blocs": [
+            {
+              "titre": "Strict press · méthode Wendler", "note": "3 × 5 progressif",
+              "lignes": [
+                { "texte": "Échauffement : 10 reps à vide" },
+                { "texte": "5 reps à 50 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 50 } },
+                { "texte": "5 reps à 60–65 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [60, 65] } },
+                { "texte": "Série 1 · 5 reps à 75 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 75 } },
+                { "texte": "Série 2 · 5 reps à 80 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 80 } },
+                { "texte": "Série 3 · 5 reps à 85 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 85 } }
+              ]
+            },
+            {
+              "titre": "Pull ups",
+              "lignes": [
+                "1 × AMRAP, jusqu’à l’échec (avec élastique si besoin, pour au moins 6 reps)",
+                "Puis 6 sets : AMRAP / 2 reps, départ toutes les 1'30\""
+              ]
+            },
+            {
+              "titre": "HYROX conditioning 1", "note": "3 sets · R = 90\"",
+              "lignes": [
+                { "texte": "8 (+2) push presses @60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 60 } },
+                "16 (+4) wall ball shots @9/12",
+                "40\" (+10\") wall ball overhead hold"
+              ]
+            },
+            {
+              "titre": "HYROX conditioning 2", "note": "EMOM 15' · 40\" d’effort / 20\" de repos",
+              "lignes": [
+                "Minute 1 · Cals RowErg ou SkiErg : 6 à 12",
+                "Minute 2 · Burpees : 8 à 12 reps",
+                "Minute 3 · Wall balls : 15 à 20 reps"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "",
+      "seances": [
+        {
+          "id": "s3-run-a", "jour": 1, "type": "run", "titre": "3 × 1 200 m + 3 × 600 m",
+          "blocs": [
+            {
+              "titre": "Warm up", "note": "comme la semaine 2",
+              "lignes": [
+                "Déroulé plantaire : 50 m",
+                "Hip CAR’s : 5 / 5",
+                "Shoulder CAR’s : 10, en 5 / 5",
+                "Squats « pointe de pieds » : 10",
+                "Montées de genoux : 50 m",
+                "Talons-fesses : 50 m",
+                "Pliométrie basse, pogo jumps : 20 à 30"
+              ]
+            },
+            {
+              "titre": "Échauffement",
+              "lignes": [
+                { "texte": "15' EF", "intensite": { "ref": "run_vc", "type": "speed", "value": [65, 70] } },
+                { "texte": "5' au seuil 1 (S1)", "intensite": { "ref": "run_vc", "type": "speed", "value": 82 } },
+                { "texte": "2' EF", "intensite": { "ref": "run_vc", "type": "speed", "value": [65, 70] } }
+              ]
+            },
+            {
+              "titre": "3 × 1 200 m", "note": "R = 2'",
+              "lignes": [
+                { "texte": "Allure seuil 2 (S2 = vitesse critique)", "intensite": { "ref": "run_vc", "type": "speed", "value": 100, "distance": 1200 } }
+              ]
+            },
+            {
+              "titre": "3 × 600 m", "note": "R = 1'30\"",
+              "lignes": [
+                { "texte": "110 % de la VC, voire plus", "intensite": { "ref": "run_vc", "type": "speed", "value": 110, "distance": 600 } }
+              ]
+            },
+            { "titre": "Retour au calme", "texte": "10' cool down", "intensite": { "ref": "run_vc", "type": "domaine", "value": "modere" } }
+          ]
+        },
+        {
+          "id": "s3-force-lower", "jour": 2, "type": "force", "titre": "LOWER + METCON HYROX",
+          "blocs": [
+            {
+              "titre": "Back squats · méthode Wendler", "note": "3 × 3 progressif",
+              "lignes": [
+                { "texte": "Échauffement comme la semaine 2 : 10 reps à vide" },
+                { "texte": "5 reps à 50 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 50 } },
+                { "texte": "5 reps à 60–65 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": [60, 65] } },
+                { "texte": "Série 1 · 3 reps à 80 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 80 } },
+                { "texte": "Série 2 · 3 reps à 85 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 85 } },
+                { "texte": "Série 3 · 3 reps à 90 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 90 } }
+              ]
+            },
+            {
+              "titre": "Force / puissance",
+              "lignes": [
+                "Rack pull (RIR 2) + box jumps (high) : 3 + 6, × 3",
+                "Romanian deadlift unilatéral (light) : 8 / 8, × 3"
+              ]
+            },
+            {
+              "titre": "HYROX conditioning", "note": "4 rounds, for time · R = 1' entre les rounds",
+              "lignes": [
+                "15 / 20 cals EchoBike (femme / homme), ou Bike",
+                "20 m sled push @raceweight + 20 à 30 kg",
+                "20 m walking lunges @raceweight",
+                "15 / 20 cals EchoBike ou Bike",
+                "Objectif : la même allure sur le bike au départ et à la fin du round"
+              ]
+            },
+            {
+              "titre": "Access. 1 · Sandbag carries > farmer carry walk", "note": "3 sets · R = 1'",
+              "lignes": [ "50 m UBK @poids max > farmer carry walk @raceweight, objectif : distance max" ]
+            }
+          ]
+        },
+        {
+          "id": "s3-erg", "jour": 3, "type": "erg", "titre": "Intervalles ergomètres",
+          "description": "@race pace solo : votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 7 à 10\". @race pace duo : cette allure − 2 à 5\" (plus rapide). Vos allures sont calculées ci-dessous, d’après vos tests 1K SkiErg et 1K RowErg.",
+          "blocs": [
+            { "titre": "Échauffement", "texte": "5' RowErg ou SkiErg : 3' focus technique, easy, fréquence inférieure à 25/min, puis 2 × 15\" / 45\" (sprint / récupération)" },
+            {
+              "titre": "SkiErg",
+              "lignes": [
+                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "ski_1000", "type": "offset", "value": [7, 10], "distance": 600 } },
+                { "texte": "3 × 400 m (+1) @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "ski_1000", "type": "offset", "value": [-3, 0], "distance": 400 } },
+                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "ski_1000", "type": "offset", "value": [-5, -2], "distance": 200 } }
+              ]
+            },
+            {
+              "titre": "RowErg",
+              "lignes": [
+                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "row_1000", "type": "offset", "value": [7, 10], "distance": 600 } },
+                { "texte": "3 × 400 m (+1) @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "row_1000", "type": "offset", "value": [-3, 0], "distance": 400 } },
+                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "row_1000", "type": "offset", "value": [-5, -2], "distance": 200 } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s3-run-b", "jour": 5, "type": "run", "titre": "Endurance fondamentale + tempo",
+          "blocs": [
+            { "titre": "Endurance", "texte": "20' endurance · 70 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 70 } },
+            {
+              "titre": "3 × 10' tempo bas", "note": "R = 2' en endurance de base",
+              "lignes": [
+                { "texte": "Chaque 10' · 85–90 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": [85, 90] } },
+                { "texte": "Récupération : 2' en endurance de base · 65 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 65 } }
+              ]
+            },
+            { "titre": "Retour au calme", "texte": "10' endurance de base (cool down)", "intensite": { "ref": "run_vc", "type": "speed", "value": 65 } }
+          ]
+        },
+        {
+          "id": "s3-force-upper", "jour": 6, "type": "force", "titre": "UPPER + METCON HYROX",
+          "blocs": [
+            {
+              "titre": "Strict press · méthode Wendler", "note": "3 × 3 progressif",
+              "lignes": [
+                { "texte": "Échauffement comme la semaine 2 : 10 reps à vide" },
+                { "texte": "5 reps à 50 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 50 } },
+                { "texte": "5 reps à 60–65 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [60, 65] } },
+                { "texte": "Série 1 · 3 reps à 80 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 80 } },
+                { "texte": "Série 2 · 3 reps à 85 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 85 } },
+                { "texte": "Série 3 · 3 reps à 90 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 90 } }
+              ]
+            },
+            {
+              "titre": "EMOM 10'",
+              "lignes": [ "Chaque minute · 3 à 5 pull ups + 6 à 10 push ups" ]
+            },
+            {
+              "titre": "HYROX conditioning 1", "note": "3 sets · R = 90\"",
+              "lignes": [
+                { "texte": "10 (+2) push presses @60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 60 } },
+                "20 (+4) wall ball shots @9/12",
+                "30\" wall ball overhead hold, avec 3 kg de plus qu’en semaine 2"
+              ]
+            },
+            {
+              "titre": "HYROX conditioning 2", "note": "For time · 18-15-12-9-6",
+              "lignes": [ "Cals RowErg ou SkiErg", "Burpees", "Wall balls" ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "",
+      "seances": [
+        {
+          "id": "s4-run-a", "jour": 1, "type": "run", "titre": "5 × 1 200 m",
+          "blocs": [
+            {
+              "titre": "Warm up", "note": "comme la semaine 2",
+              "lignes": [
+                "Déroulé plantaire : 50 m",
+                "Hip CAR’s : 5 / 5",
+                "Shoulder CAR’s : 10, en 5 / 5",
+                "Squats « pointe de pieds » : 10",
+                "Montées de genoux : 50 m",
+                "Talons-fesses : 50 m",
+                "Pliométrie basse, pogo jumps : 20 à 30"
+              ]
+            },
+            {
+              "titre": "Échauffement",
+              "lignes": [
+                { "texte": "15' EF", "intensite": { "ref": "run_vc", "type": "speed", "value": [65, 70] } },
+                { "texte": "5' au seuil 1 (S1)", "intensite": { "ref": "run_vc", "type": "speed", "value": 82 } },
+                { "texte": "2' EF", "intensite": { "ref": "run_vc", "type": "speed", "value": [65, 70] } }
+              ]
+            },
+            {
+              "titre": "5 × 1 200 m", "note": "R = 1'45\"",
+              "lignes": [
+                { "texte": "Allure seuil 2 (S2 = vitesse critique)", "intensite": { "ref": "run_vc", "type": "speed", "value": 100, "distance": 1200 } }
+              ]
+            },
+            { "titre": "Retour au calme", "texte": "10' cool down", "intensite": { "ref": "run_vc", "type": "domaine", "value": "modere" } }
+          ]
+        },
+        {
+          "id": "s4-force-lower", "jour": 2, "type": "force", "titre": "LOWER + METCON HYROX",
+          "blocs": [
+            {
+              "titre": "Back squats · méthode Wendler", "note": "1 série de chaque",
+              "lignes": [
+                { "texte": "Échauffement comme la semaine 2 : 10 reps à vide" },
+                { "texte": "5 reps à 50 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 50 } },
+                { "texte": "5 reps à 60–65 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": [60, 65] } },
+                { "texte": "5 reps à 75 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 75 } },
+                { "texte": "3 reps à 85 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 85 } },
+                { "texte": "1 rep à 95 %", "intensite": { "ref": "back_squat_1rm", "type": "percent", "value": 95 } }
+              ]
+            },
+            {
+              "titre": "Force / puissance",
+              "lignes": [
+                "Rack pull (RIR 2) + high box jumps : 3 + 6, × 3",
+                "Romanian deadlift unilatéral (light) : 8 / 8, × 3",
+                "Reverse nordic curl avec élastique (slow) : 5, × 3"
+              ]
+            },
+            {
+              "titre": "HYROX conditioning", "note": "4 rounds, for time · R = 1' entre les rounds",
+              "lignes": [
+                "15 / 20 cals EchoBike (femme / homme), ou Bike",
+                "20 m sled push @raceweight + 20 à 30 kg",
+                "20 m walking lunges @raceweight",
+                "15 / 20 cals EchoBike ou Bike",
+                "Objectif : être plus rapide à chaque tour sur l’enchaînement complet",
+                "Exemple : 4'20 au 1er round, 4'10 au 2e, 4'00 au dernier"
+              ]
+            },
+            {
+              "titre": "Finish", "note": "For time · 4 tours",
+              "lignes": [ "200 m RowErg + 50 m farmer walk @raceweight" ]
+            }
+          ]
+        },
+        {
+          "id": "s4-erg", "jour": 3, "type": "erg", "titre": "Intervalles ergomètres",
+          "description": "@race pace solo : votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 7 à 10\". @race pace duo : cette allure − 2 à 5\" (plus rapide). Vos allures sont calculées ci-dessous, d’après vos tests 1K SkiErg et 1K RowErg.",
+          "blocs": [
+            { "titre": "Échauffement", "note": "comme les semaines 2 et 3", "texte": "5' RowErg ou SkiErg : 3' focus technique, easy, fréquence inférieure à 25/min, puis 2 × 15\" / 45\" (sprint / récupération)" },
+            {
+              "titre": "SkiErg",
+              "lignes": [
+                { "texte": "1 × 800 m @race pace solo + 5 à 10\"", "intensite": { "ref": "ski_1000", "type": "offset", "value": [12, 20], "distance": 800 } },
+                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "ski_1000", "type": "offset", "value": [7, 10], "distance": 600 } },
+                { "texte": "3 × 400 m @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "ski_1000", "type": "offset", "value": [-3, 0], "distance": 400 } },
+                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "ski_1000", "type": "offset", "value": [-5, -2], "distance": 200 } }
+              ]
+            },
+            {
+              "titre": "RowErg",
+              "lignes": [
+                { "texte": "1 × 800 m @race pace solo + 5 à 10\"", "intensite": { "ref": "row_1000", "type": "offset", "value": [12, 20], "distance": 800 } },
+                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "row_1000", "type": "offset", "value": [7, 10], "distance": 600 } },
+                { "texte": "3 × 400 m @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "row_1000", "type": "offset", "value": [-3, 0], "distance": 400 } },
+                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "row_1000", "type": "offset", "value": [-5, -2], "distance": 200 } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s4-run-b", "jour": 5, "type": "run", "titre": "Endurance fondamentale (+ tempo en option)",
+          "description": "Deux versions au choix : avec un tempo, ou en endurance seule.",
+          "blocs": [
+            {
+              "titre": "Option tempo",
+              "lignes": [
+                { "texte": "15' endurance · 70 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 70 } },
+                { "texte": "5' au seuil 1 (S1)", "intensite": { "ref": "run_vc", "type": "speed", "value": 82 } },
+                { "texte": "4 × 7' tempo haut · ≈ 90 % de la VC · R = 1'30\"", "intensite": { "ref": "run_vc", "type": "speed", "value": 90 } },
+                { "texte": "5' cool down en endurance de base · 65 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 65 } }
+              ]
+            },
+            {
+              "titre": "Ou, sans tempo",
+              "lignes": [
+                { "texte": "20' endurance de base · 65 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 65 } },
+                { "texte": "10' endurance · 70 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 70 } },
+                { "texte": "10' endurance active · 75 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 75 } },
+                { "texte": "10' au seuil 1 (S1)", "intensite": { "ref": "run_vc", "type": "speed", "value": 82 } },
+                { "texte": "5' cool down en endurance de base · 65 % de la VC", "intensite": { "ref": "run_vc", "type": "speed", "value": 65 } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s4-force-upper", "jour": 6, "type": "force", "titre": "UPPER + METCON HYROX",
+          "blocs": [
+            {
+              "titre": "Strict press · méthode Wendler", "note": "1 série de chaque",
+              "lignes": [
+                { "texte": "Échauffement comme la semaine 2 : 10 reps à vide" },
+                { "texte": "5 reps à 50 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 50 } },
+                { "texte": "5 reps à 60–65 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [60, 65] } },
+                { "texte": "5 reps à 75 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 75 } },
+                { "texte": "3 reps à 85 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 85 } },
+                { "texte": "1 rep à 95 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 95 } }
+              ]
+            },
+            {
+              "titre": "Accessoires",
+              "lignes": [
+                "Gorilla rows KB : 10 à 12 par côté (RIR 2), × 3",
+                "EMOM 10' comme la semaine 3 : chaque minute, 3 à 5 pull ups + 6 à 10 push ups"
+              ]
+            },
+            {
+              "titre": "HYROX conditioning 1", "note": "3 sets · R = 1' maximum, moins qu’en semaine 3",
+              "lignes": [
+                { "texte": "10 push presses @60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": 60 } },
+                "20 wall ball shots @9/12",
+                "30\" wall ball overhead hold, même charge qu’en semaine 3"
+              ]
+            },
+            {
+              "titre": "Circuit", "note": "3 à 4 rounds · R = 1'",
+              "lignes": [
+                "20 cals RowErg ou SkiErg",
+                "15 m sled pull, seulement avec les bras",
+                "10 burpee broad jumps (BBJ)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "Test 5 km cette semaine",
+      "seances": [
+        {
+          "id": "s5-run-a", "jour": 1, "type": "run", "titre": "Test 5 km",
+          "blocs": [
+            { "titre": "Test 5 km", "texte": "Au mieux. Entrez ensuite votre chrono dans « Mes tests »." }
+          ]
+        },
+        { "id": "s5-hyrox-long", "jour": 2, "type": "hyrox", "titre": "HYROX spécifique · format long" },
+        { "id": "s5-force-full", "jour": 4, "type": "force", "titre": "FULLBODY + accessoires" },
+        { "id": "s5-run-b", "jour": 5, "type": "run", "titre": "Endurance fondamentale + tempo" },
+        { "id": "s5-hyrox-compromised", "jour": 6, "type": "hyrox", "titre": "HYROX spécifique · compromised runs" }
+      ]
+    },
+    {
+      "theme": "",
+      "seances": [
+        { "id": "s6-run-a", "jour": 1, "type": "run", "titre": "6 à 8 × 1 000 m" },
+        { "id": "s6-hyrox-long", "jour": 2, "type": "hyrox", "titre": "HYROX spécifique · format long" },
+        { "id": "s6-force-full", "jour": 4, "type": "force", "titre": "FULLBODY + accessoires" },
+        { "id": "s6-run-b", "jour": 5, "type": "run", "titre": "Endurance fondamentale" },
+        { "id": "s6-hyrox-compromised", "jour": 6, "type": "hyrox", "titre": "HYROX spécifique · compromised runs" }
+      ]
+    },
+    {
+      "theme": "Simulation HYROX au club cette semaine",
+      "seances": [
+        { "id": "s7-run-a", "jour": 1, "type": "run", "titre": "2 × 6 × 400 m" },
+        {
+          "id": "s7-simulation", "jour": 2, "type": "hyrox", "titre": "Simulation HYROX au club",
+          "description": "Environ 15 jours avant la course, à la place de la séance HYROX spécifique de la semaine : le format de course en entier, avec votre coach, pour valider vos allures.",
+          "blocs": [
+            { "titre": "Simulation", "texte": "Au club, à la date convenue avec votre coach. Entrez ensuite votre chrono dans « Mes tests » (Simulation HYROX)." }
+          ]
+        },
+        { "id": "s7-force-full", "jour": 4, "type": "force", "titre": "FULLBODY + accessoires" },
+        { "id": "s7-run-b", "jour": 5, "type": "run", "titre": "Endurance fondamentale + tempo" },
+        { "id": "s7-hyrox-compromised", "jour": 6, "type": "hyrox", "titre": "HYROX spécifique · compromised runs" }
+      ]
+    },
+    {
+      "theme": "",
+      "seances": [
+        { "id": "s8-run-a", "jour": 1, "type": "run", "titre": "Endurance fondamentale + rappel allure spécifique" },
+        { "id": "s8-hyrox-long", "jour": 2, "type": "hyrox", "titre": "HYROX spécifique · format long" },
+        { "id": "s8-force-full", "jour": 4, "type": "force", "titre": "FULLBODY + accessoires" },
+        { "id": "s8-run-b", "jour": 5, "type": "run", "titre": "Shakeout run" },
+        { "id": "s8-hyrox-compromised", "jour": 6, "type": "hyrox", "titre": "HYROX spécifique · compromised runs" }
+      ]
+    }
+  ]
+}
