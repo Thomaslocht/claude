@@ -225,7 +225,7 @@
         ['Échauffement / mobilité', '', [['5 postures de l’enfant / cobra'], ['10 rotations externes d’épaules'], ['10 Y raises'], ['10 scapular push ups / pull ups'], ['Superman + hollow&nbsp;: 20" / 20"']]],
         ['Strict press', 'test 3RM', [['10 reps à vide'], ['6 reps à 40–50&nbsp;%', RANGE('pr40', 'pr50', 'kg')], ['6 reps à 50–60&nbsp;%', RANGE('pr50', 'pr60', 'kg')], ['3 reps à 75&nbsp;%', OUT('pr75', 'kg')], ['3 reps max&nbsp;: autour de 90&nbsp;% du 1RM', OUT('pr90', 'kg')], ['Retest si besoin, mêmes consignes que pour le back squat']]],
         ['Pull ups', '', [['1 × AMRAP&nbsp;: le maximum de reps, jusqu’à l’échec (avec élastique si besoin, pour au moins 6 reps)'], ['Puis 5 sets, départ toutes les 1\'30"&nbsp;: la moitié des reps de la première série'], ['Exemple&nbsp;: 10 reps à la première série → 5 × 5 reps']]],
-        ['HYROX conditioning 1', '3 sets · R = 90"', [['6 push presses @60&nbsp;%, + 15 à 20&nbsp;% (push press)', RANGE('pp69', 'pp72', 'kg')], ['12 wall ball shots @9/12'], ['30" wall ball overhead hold']]],
+        ['HYROX conditioning 1', '3 sets · R = 90"', [['6 push presses @60&nbsp;%', RANGE('pp69', 'pp72', 'kg')], ['12 wall ball shots @9/12'], ['30" wall ball overhead hold']]],
         ['Repos', '', [["2'"]]],
         ['HYROX conditioning 2', "EMOM 16' · 8 tours", [['Minute 1 · Wall balls&nbsp;: atteindre 15 à 20 reps @raceweight'], ['Minute 2 · Cals RowErg ou SkiErg&nbsp;: atteindre X cals'], ['Objectif&nbsp;: 40" d’effort / 20" de repos dans chaque minute'], ['Être régulier sur le nombre de reps et de calories à chaque tour']]]
       ],

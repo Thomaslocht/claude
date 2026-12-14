@@ -45,7 +45,6 @@
     { "terme": "EMOM", "definition": "un départ chaque minute, le reste de la minute en récupération" },
     { "terme": "AMRAP", "definition": "le maximum de répétitions possible" },
     { "terme": "For time", "definition": "le plus vite possible" },
-    { "terme": "push press", "definition": "charge du strict press majorée de 15 à 20 % : @60 % → 69 à 72 % de votre 1RM strict press" },
     { "terme": "R =", "definition": "temps de récupération" },
     { "terme": ">", "definition": "enchaîné sans pause" },
     { "terme": "KB", "definition": "kettlebell" },
@@ -179,7 +178,7 @@
             {
               "titre": "HYROX conditioning 1", "note": "3 sets · R = 90\"",
               "lignes": [
-                { "texte": "6 push presses @60 %, + 15 à 20 % (push press)", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [69, 72] } },
+                { "texte": "6 push presses @60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [69, 72] } },
                 "12 wall ball shots @9/12",
                 "30\" wall ball overhead hold"
               ]
@@ -354,7 +353,7 @@
             {
               "titre": "HYROX conditioning 1", "note": "3 sets · R = 90\"",
               "lignes": [
-                { "texte": "8 push presses @60 %, + 15 à 20 % (push press)", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [69, 72] } },
+                { "texte": "8 push presses @60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [69, 72] } },
                 "16 wall ball shots @9/12",
                 "40\" wall ball overhead hold"
               ]
@@ -527,7 +526,7 @@
             {
               "titre": "HYROX conditioning 1", "note": "3 sets · R = 90\"",
               "lignes": [
-                { "texte": "10 push presses @60 %, + 15 à 20 % (push press)", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [69, 72] } },
+                { "texte": "10 push presses @60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [69, 72] } },
                 "20 wall ball shots @9/12",
                 "40\" wall ball overhead hold, avec 3 kg de plus qu’en semaine 2"
               ]
@@ -708,7 +707,7 @@
             {
               "titre": "HYROX conditioning 1", "note": "3 sets · R = 1' maximum, moins qu’en semaine 3",
               "lignes": [
-                { "texte": "10 push presses @60 %, + 15 à 20 % (push press)", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [69, 72] } },
+                { "texte": "10 push presses @60 %", "intensite": { "ref": "strict_press_1rm", "type": "percent", "value": [69, 72] } },
                 "20 wall ball shots @9/12",
                 "40\" wall ball overhead hold, même charge qu’en semaine 3"
               ]
