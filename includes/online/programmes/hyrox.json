@@ -33,8 +33,8 @@
     { "terme": "VC", "definition": "vitesse critique, calculée d’après vos tests 1 200 m et 3 600 m : la base de vos allures de course" },
     { "terme": "S1", "definition": "seuil 1 : 82 % de la VC" },
     { "terme": "S2", "definition": "seuil 2 : la VC" },
-    { "terme": "@race pace solo", "definition": "votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 10\"" },
-    { "terme": "@race pace duo", "definition": "votre allure moyenne au 500 m sur le test 1K de l’ergomètre, telle quelle (plus rapide)" },
+    { "terme": "@race pace solo", "definition": "votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 7 à 10\" (exemple : test à 1:45 /500 m → 1:52–1:55)" },
+    { "terme": "@race pace duo", "definition": "votre allure moyenne au 500 m sur le test 1K de l’ergomètre, − 2 à 5\" (exemple : test à 1:45 /500 m → 1:40–1:43)" },
     { "terme": "@raceweight", "definition": "poids de votre catégorie de course" },
     { "terme": "3RM", "definition": "charge maximale sur 3 répétitions : votre 1RM en est estimé (3RM ÷ 0,90)" },
     { "terme": "1RM", "definition": "charge maximale sur 1 répétition : la base des % de charge" },
@@ -272,23 +272,23 @@
         },
         {
           "id": "s2-erg", "jour": 3, "type": "erg", "titre": "Intervalles ergomètres",
-          "description": "@race pace solo : votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 10\". @race pace duo : cette allure telle quelle (plus rapide). Vos allures sont calculées ci-dessous, d’après vos tests 1K SkiErg et 1K RowErg.",
+          "description": "@race pace solo : votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 7 à 10\". @race pace duo : cette allure − 2 à 5\" (plus rapide). Vos allures sont calculées ci-dessous, d’après vos tests 1K SkiErg et 1K RowErg.",
           "blocs": [
             { "titre": "Échauffement", "texte": "5' RowErg ou SkiErg : 3' + 2' (15\" / 45\"), technique, fréquence basse" },
             {
               "titre": "SkiErg",
               "lignes": [
-                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "ski_1000", "type": "offset", "value": 10, "distance": 600 } },
-                { "texte": "2 × 400 m @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "ski_1000", "type": "offset", "value": 0, "distance": 400 } },
-                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "ski_1000", "type": "offset", "value": 0, "distance": 200 } }
+                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "ski_1000", "type": "offset", "value": [7, 10], "distance": 600 } },
+                { "texte": "2 × 400 m @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "ski_1000", "type": "offset", "value": [-3, 0], "distance": 400 } },
+                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "ski_1000", "type": "offset", "value": [-5, -2], "distance": 200 } }
               ]
             },
             {
               "titre": "RowErg",
               "lignes": [
-                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "row_1000", "type": "offset", "value": 10, "distance": 600 } },
-                { "texte": "2 × 400 m @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "row_1000", "type": "offset", "value": 0, "distance": 400 } },
-                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "row_1000", "type": "offset", "value": 0, "distance": 200 } }
+                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "row_1000", "type": "offset", "value": [7, 10], "distance": 600 } },
+                { "texte": "2 × 400 m @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "row_1000", "type": "offset", "value": [-3, 0], "distance": 400 } },
+                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "row_1000", "type": "offset", "value": [-5, -2], "distance": 200 } }
               ]
             }
           ]
@@ -428,23 +428,23 @@
         },
         {
           "id": "s3-erg", "jour": 3, "type": "erg", "titre": "Intervalles ergomètres",
-          "description": "@race pace solo : votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 10\". @race pace duo : cette allure telle quelle (plus rapide). Vos allures sont calculées ci-dessous, d’après vos tests 1K SkiErg et 1K RowErg.",
+          "description": "@race pace solo : votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 7 à 10\". @race pace duo : cette allure − 2 à 5\" (plus rapide). Vos allures sont calculées ci-dessous, d’après vos tests 1K SkiErg et 1K RowErg.",
           "blocs": [
             { "titre": "Échauffement", "texte": "5' RowErg ou SkiErg : 3' focus technique, easy, fréquence inférieure à 25/min, puis 2 × 15\" / 45\" (sprint / récupération)" },
             {
               "titre": "SkiErg",
               "lignes": [
-                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "ski_1000", "type": "offset", "value": 10, "distance": 600 } },
-                { "texte": "3 × 400 m (+1) @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "ski_1000", "type": "offset", "value": 0, "distance": 400 } },
-                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "ski_1000", "type": "offset", "value": 0, "distance": 200 } }
+                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "ski_1000", "type": "offset", "value": [7, 10], "distance": 600 } },
+                { "texte": "3 × 400 m (+1) @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "ski_1000", "type": "offset", "value": [-3, 0], "distance": 400 } },
+                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "ski_1000", "type": "offset", "value": [-5, -2], "distance": 200 } }
               ]
             },
             {
               "titre": "RowErg",
               "lignes": [
-                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "row_1000", "type": "offset", "value": 10, "distance": 600 } },
-                { "texte": "3 × 400 m (+1) @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "row_1000", "type": "offset", "value": 0, "distance": 400 } },
-                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "row_1000", "type": "offset", "value": 0, "distance": 200 } }
+                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "row_1000", "type": "offset", "value": [7, 10], "distance": 600 } },
+                { "texte": "3 × 400 m (+1) @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "row_1000", "type": "offset", "value": [-3, 0], "distance": 400 } },
+                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "row_1000", "type": "offset", "value": [-5, -2], "distance": 200 } }
               ]
             }
           ]
@@ -573,25 +573,25 @@
         },
         {
           "id": "s4-erg", "jour": 3, "type": "erg", "titre": "Intervalles ergomètres",
-          "description": "@race pace solo : votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 10\". @race pace duo : cette allure telle quelle (plus rapide). Vos allures sont calculées ci-dessous, d’après vos tests 1K SkiErg et 1K RowErg.",
+          "description": "@race pace solo : votre allure moyenne au 500 m sur le test 1K de l’ergomètre, + 7 à 10\". @race pace duo : cette allure − 2 à 5\" (plus rapide). Vos allures sont calculées ci-dessous, d’après vos tests 1K SkiErg et 1K RowErg.",
           "blocs": [
             { "titre": "Échauffement", "note": "comme les semaines 2 et 3", "texte": "5' RowErg ou SkiErg : 3' focus technique, easy, fréquence inférieure à 25/min, puis 2 × 15\" / 45\" (sprint / récupération)" },
             {
               "titre": "SkiErg",
               "lignes": [
-                { "texte": "1 × 800 m @race pace solo + 5 à 10\"", "intensite": { "ref": "ski_1000", "type": "offset", "value": [15, 20], "distance": 800 } },
-                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "ski_1000", "type": "offset", "value": 10, "distance": 600 } },
-                { "texte": "3 × 400 m @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "ski_1000", "type": "offset", "value": 0, "distance": 400 } },
-                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "ski_1000", "type": "offset", "value": 0, "distance": 200 } }
+                { "texte": "1 × 800 m @race pace solo + 5 à 10\"", "intensite": { "ref": "ski_1000", "type": "offset", "value": [12, 20], "distance": 800 } },
+                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "ski_1000", "type": "offset", "value": [7, 10], "distance": 600 } },
+                { "texte": "3 × 400 m @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "ski_1000", "type": "offset", "value": [-3, 0], "distance": 400 } },
+                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "ski_1000", "type": "offset", "value": [-5, -2], "distance": 200 } }
               ]
             },
             {
               "titre": "RowErg",
               "lignes": [
-                { "texte": "1 × 800 m @race pace solo + 5 à 10\"", "intensite": { "ref": "row_1000", "type": "offset", "value": [15, 20], "distance": 800 } },
-                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "row_1000", "type": "offset", "value": 10, "distance": 600 } },
-                { "texte": "3 × 400 m @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "row_1000", "type": "offset", "value": 0, "distance": 400 } },
-                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "row_1000", "type": "offset", "value": 0, "distance": 200 } }
+                { "texte": "1 × 800 m @race pace solo + 5 à 10\"", "intensite": { "ref": "row_1000", "type": "offset", "value": [12, 20], "distance": 800 } },
+                { "texte": "2 × 600 m @race pace solo · R = 2'", "intensite": { "ref": "row_1000", "type": "offset", "value": [7, 10], "distance": 600 } },
+                { "texte": "3 × 400 m @race pace solo − 10\" · R = 1'30\"", "intensite": { "ref": "row_1000", "type": "offset", "value": [-3, 0], "distance": 400 } },
+                { "texte": "4 × 200 m @race pace duo · R = 1'", "intensite": { "ref": "row_1000", "type": "offset", "value": [-5, -2], "distance": 200 } }
               ]
             }
           ]
